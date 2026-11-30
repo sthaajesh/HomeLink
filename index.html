@@ -1477,7 +1477,7 @@
                                 Customer Sign In / Up
                             </button>
                             <button type="button" onclick="switchLoginRoleTab('staff')" id="login-tab-staff" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition">
-                                Staff / Owner (Gmail &amp; Password)
+                                Employee Login
                             </button>
                         </div>
 
@@ -1527,17 +1527,16 @@
                                     </div>
                                 </div>
 
-                        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
-                            <button type="button" onclick="cancelEditOrGoBack()" class="px-6 py-3.5 rounded-xl border border-slate-300 text-slate-700 text-sm sm:text-base font-bold hover:bg-slate-100 transition">
-                                Cancel
-                            </button>
-                            <button type="submit" id="post-form-submit-btn" class="px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-70 disabled:pointer-events-none text-white text-sm sm:text-base font-bold shadow-md transition flex items-center justify-center gap-2">
-                                <i id="post-form-submit-icon" class="ph-bold ph-check-circle text-xl"></i>
-                                <span id="post-form-submit-text">Publish &amp; Sync Now</span>
-                            </button>
-                        </div>
-                        <div id="post-inline-status-box" class="hidden p-4 rounded-2xl border"></div>
-                    </form>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Create Password *</label>
+                                    <input type="password" id="cust-inp-password" required minlength="4" placeholder="Create a password (min 4 characters)" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-600 focus:outline-none">
+                                </div>
+
+                                <button type="submit" id="cust-signup-submit-btn" class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] disabled:opacity-65 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2">
+                                    <span>Create Account</span>
+                                    <i class="ph-bold ph-user-plus"></i>
+                                </button>
+                            </form>
 
                             <form id="cust-signin-form" onsubmit="handleCustomerDirectAuthSubmit(event, 'signin')" class="hidden space-y-4">
                                 <div>
@@ -1567,10 +1566,10 @@
                         <div id="login-box-staff" class="hidden space-y-5">
                             <div>
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-2">
-                                    <i class="ph-fill ph-shield-check"></i> Employee &amp; Owner Access
+                                    <i class="ph-fill ph-shield-check"></i> Employee &amp; Admin Portal
                                 </span>
-                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Sign In with Company Gmail &amp; Password</h2>
-                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Enter the specific Gmail and password assigned by the Owner in <strong>STAFF_ACCOUNTS</strong>. Automatically detects Employee or Owner role.</p>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Employee Login</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Sign in using your assigned company email and password.</p>
                             </div>
                             <form onsubmit="handleUnifiedStaffAndOwnerLogin(event)" class="space-y-4">
                                 <div>
@@ -2742,268 +2741,30 @@
 
         async function postRowsToGoogleSheet(sheetName, rows, action = 'upsert') {
             try {
-                await fetch(DEFAULT_OWNER_SHEET_URL, {
+                const res = await fetch(DEFAULT_OWNER_SHEET_URL, {
                     method: 'POST',
-                    mode: 'no-cors',
-                    keepalive: true,
+                    redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ sheetName, action, rows })
                 });
-                return { ok: true };
+                const text = await res.text();
+                try {
+                    return JSON.parse(text);
+                } catch (parseErr) {
+                    return { ok: res.ok };
+                }
             } catch (err) {
-                return { ok: false, error: String(err) };
-            }
-        }
-
-        function inferCityFromAddress(addr) {
-            const s = String(addr || '').toLowerCase();
-            if (s.includes('biratnagar') || s.includes('brt') || s.includes('traffic chowk') || s.includes('bargachhi') || s.includes('kanchanbari')) {
-                return 'Biratnagar';
-            }
-            return 'Dharan';
-        }
-
-        function mapSheetRowToListing(row, category, idx = 0) {
-            const norm = {};
-            Object.keys(row || {}).forEach(k => { norm[k.trim().toUpperCase()] = row[k]; });
-            const rawId = String(norm['ID'] || '').trim().toUpperCase();
-            if (!rawId) return null;
-
-            const address = String(norm['ADDRESS'] || 'Dharan').trim();
-            const city = inferCityFromAddress(address);
-            const rowColor = String(norm['_ROW_COLOR'] || 'white').trim().toLowerCase();
-            const isAvailable = norm['_IS_AVAILABLE'] !== undefined ? Boolean(norm['_IS_AVAILABLE']) : (rowColor === 'white');
-            const drivePhotos = Array.isArray(row._PHOTOS) ? row._PHOTOS.map(u => normalizeDrivePhotoUrl(u)) : [];
-            const sheetPhoto = normalizeDrivePhotoUrl(norm['PHOTO'] || '');
-            const allPhotos = [...new Set([...drivePhotos, ...(sheetPhoto ? [sheetPhoto] : [])])];
-
-            if (category === 'Rentals') {
-                const rawPrice = parseFloat(String(norm['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0;
-                const pType = String(norm['PROPERTY TYPE'] || '2BHK Flat').trim();
-                const name = String(norm['NAME'] || `${pType} in ${address}`).trim();
-                const utilities = String(norm['UTILITIES'] || '24hr Water & Electricity').trim();
-                const parking = String(norm['PARKING SPACE'] || 'Bike Parking').trim();
-                return {
-                    id: rawId,
-                    sn: String(norm['S.N.'] || idx + 1),
-                    category: 'Rentals',
-                    subtype: pType,
-                    title: name,
-                    city,
-                    neighborhood: address,
-                    price: rawPrice,
-                    priceUnit: '/ month',
-                    utilities,
-                    parking,
-                    videoUrl: String(norm['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
-                    photoUrl: allPhotos[0] || `https://placehold.co/1200x700/1e293b/ffffff?text=${encodeURIComponent(rawId + ' ' + pType)}`,
-                    photos: allPhotos,
-                    rowColor,
-                    isAvailable,
-                    verified: true,
-                    description: `${pType} located at ${address}. Utilities: ${utilities}. Parking: ${parking}.`
-                };
-            }
-
-            if (category === 'Jobs') {
-                const salary = parseFloat(String(norm['SALARY'] || '0').replace(/[^0-9.]/g, '')) || 0;
-                const shiftType = String(norm['SHIFT TYPE'] || 'Full-Time Job').trim();
-                const title = String(norm['JOB TITLE'] || 'Local Staff Vacancy').trim();
-                const reqs = String(norm['REQUIREMENTS'] || 'Relevant experience').trim();
-                const company = String(norm['COMPANY'] || 'HomeLink Partner Employer').trim();
-                return {
-                    id: rawId,
-                    sn: String(norm['S.N.'] || idx + 1),
-                    category: 'Jobs',
-                    subtype: shiftType,
-                    title,
-                    city,
-                    neighborhood: address,
-                    price: salary,
-                    priceUnit: '/ month',
-                    requirements: reqs,
-                    company,
-                    videoUrl: String(norm['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
-                    photoUrl: allPhotos[0] || '',
-                    photos: allPhotos,
-                    rowColor,
-                    isAvailable,
-                    verified: true,
-                    description: `Employer: ${company} (${address}). Shift: ${shiftType}. Requirements: ${reqs}.`
-                };
-            }
-
-            const rate = parseFloat(String(norm['RATE'] || '0').replace(/[^0-9.]/g, '')) || 500;
-            const avail = String(norm['AVAILABILITY'] || 'Same-Day Service').trim();
-            const serviceType = String(norm['SERVICE TYPE'] || 'Home Maintenance').trim();
-            const skills = String(norm['SKILLS'] || 'Verified local technician').trim();
-            const technician = String(norm['TECHNICIAN'] || 'HomeLink Verified Pro').trim();
-            return {
-                id: rawId,
-                sn: String(norm['S.N.'] || idx + 1),
-                category: 'Services',
-                subtype: serviceType,
-                title: `${serviceType} — ${technician}`,
-                city,
-                neighborhood: address,
-                price: rate,
-                priceUnit: 'inspection',
-                availability: avail,
-                skills,
-                technician,
-                videoUrl: String(norm['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
-                photoUrl: allPhotos[0] || '',
-                photos: allPhotos,
-                rowColor,
-                isAvailable,
-                verified: true,
-                description: `Technician: ${technician} (${avail}). Skills: ${skills}. Service Area: ${address}.`
-            };
-        }
-
-        function applyOfficialQrImage(url) {
-            if (!url) return;
-            window.__driveOfficialQrUrl = url;
-            try { localStorage.setItem(OFFICIAL_QR_STORAGE_KEY, url); } catch (e) {}
-            const img = document.getElementById('homelink-official-qr-img');
-            const ph = document.getElementById('homelink-official-qr-placeholder');
-            if (img) {
-                img.src = url;
-                img.classList.remove('hidden');
-            }
-            if (ph) ph.classList.add('hidden');
-        }
-
-        async function fetchOfficialQrFromDrive(forceRefresh = false) {
-            const cached = localStorage.getItem(OFFICIAL_QR_STORAGE_KEY);
-            if (cached && !forceRefresh) applyOfficialQrImage(cached);
-            const res = await fetchSheetViaJsonpOrFetch({
-                sheet: SHEET_TABS.Rentals,
-                includeDrive: '1',
-                forceRefresh: forceRefresh ? '1' : '0'
-            });
-            if (res && res.officialQrUrl) {
-                applyOfficialQrImage(res.officialQrUrl);
-            }
-        }
-
-        async function pullSingleCategoryFromGoogle(category, btnEl = null) {
-            if (btnEl) btnEl.disabled = true;
-            const sheetName = SHEET_TABS[category] || 'OWNER';
-            const res = await fetchSheetViaJsonpOrFetch({
-                sheet: sheetName,
-                includeDrive: category === 'Rentals' ? '1' : '0'
-            });
-            if (btnEl) btnEl.disabled = false;
-
-            if (res && res.ok && Array.isArray(res.rows)) {
-                if (category === 'Rentals') {
-                    lastDriveDiagnostics = {
-                        folders: res.drivePhotoFolders || [],
-                        keys: res.driveMatchedKeys || [],
-                        map: res.drivePhotoMap || {},
-                        error: res.driveError || null,
-                        hasNewScript: true
-                    };
-                    if (res.officialQrUrl) applyOfficialQrImage(res.officialQrUrl);
-                    const diagEl = document.getElementById('gsheet-drive-photo-status');
-                    if (diagEl) {
-                        diagEl.textContent = res.driveError
-                            ? `Drive PHOTO Folder Status: ${res.driveError}`
-                            : `Drive PHOTO Folder Status: Connected (${(res.driveMatchedKeys || []).length} property folders matched)`;
-                    }
-                }
-                const mapped = res.rows.map((r, i) => mapSheetRowToListing(r, category, i)).filter(Boolean);
-                if (mapped.length > 0) {
-                    listings = [...listings.filter(l => l.category !== category), ...mapped];
-                    saveLocalState();
-                    renderAllViews();
-                }
-            }
-            return res;
-        }
-
-        async function pullPendingListingsFromGoogle(notify = false, btnEl = null) {
-            if (btnEl) btnEl.disabled = true;
-            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.PendingListings });
-            if (btnEl) btnEl.disabled = false;
-            if (res && res.ok && Array.isArray(res.rows)) {
-                pendingSubmissions = res.rows.map((r, idx) => {
-                    const n = {};
-                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                    return {
-                        uid: String(n['CID'] || n['PID'] || 'C001') + '_' + idx,
-                        cid: String(n['CID'] || n['PID'] || 'C001').trim().toUpperCase(),
-                        propertyType: String(n['PROPERTY TYPE'] || 'FLAT').trim(),
-                        propertyDetails: String(n['PROPERTY DETAILS'] || n['CUSTOMER NAME'] || n['NAME'] || 'Owner Property').trim(),
-                        price: parseFloat(String(n['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0,
-                        address: String(n['ADDRESS'] || 'Dharan').trim(),
-                        utilities: String(n['UTILITIES'] || '').trim(),
-                        parking: String(n['PARKING SPACE'] || '').trim(),
-                        contactName: String(n['CONTACT NAME'] || '').trim(),
-                        phone: String(n['PHONE'] || '').trim(),
-                        email: String(n['EMAIL'] || '').trim(),
-                        submittedAt: String(n['SUBMITTED AT'] || '').trim()
-                    };
-                });
-                saveLocalState();
-                renderAllViews();
-                if (notify) showToast(`Synced ${pendingSubmissions.length} pending owner submissions.`, 'success');
-            }
-        }
-
-        async function pullBookingsFromGoogle(notify = false, btnEl = null) {
-            if (btnEl) btnEl.disabled = true;
-            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.Bookings });
-            if (btnEl) btnEl.disabled = false;
-            if (res && res.ok && Array.isArray(res.rows)) {
-                queries = res.rows.map((r, idx) => {
-                    const n = {};
-                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                    const rawStatus = String(n['STATUS'] || 'Pending').trim();
-                    const statusNorm = rawStatus.toUpperCase() === 'ACCEPTED' ? 'Accepted' : rawStatus.toUpperCase() === 'REJECTED' ? 'Rejected' : 'Pending';
-                    return {
-                        id: String(n['BOOKING ID'] || `BK-${1001 + idx}`).trim(),
-                        customerId: String(n['CUSTOMER ID'] || '').trim(),
-                        customerName: String(n['CUSTOMER NAME'] || 'Customer').trim(),
-                        phone: String(n['PHONE'] || '').trim(),
-                        email: String(n['EMAIL'] || '').trim(),
-                        category: String(n['LISTING TYPE'] || 'Rentals').trim(),
-                        listingId: String(n['PROPERTY ID'] || n['LISTING ID'] || '').trim().toUpperCase(),
-                        listingTitle: String(n['LISTING NAME'] || '').trim(),
-                        preferredDate: String(n['PREFERRED DATE'] || '').trim(),
-                        message: String(n['NOTES'] || '').trim(),
-                        city: inferCityFromAddress(n['LISTING NAME'] || ''),
-                        status: statusNorm,
-                        createdAt: String(n['CREATED AT'] || '').trim()
-                    };
-                });
-                saveLocalState();
-                renderAllViews();
-                if (notify) showToast(`Synced ${queries.length} bookings from BOOKINGS tab.`, 'success');
-            }
-        }
-
-        async function pullStaffAccountsFromGoogle() {
-            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.Staff });
-            if (res && res.ok && Array.isArray(res.rows) && res.rows.length > 0) {
-                const mapped = res.rows.map(r => {
-                    const n = {};
-                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                    return {
-                        code: String(n['EMP CODE'] || '').trim(),
-                        role: String(n['ROLE'] || 'Employee').trim(),
-                        name: String(n['FULL NAME'] || '').trim(),
-                        email: String(n['EMAIL'] || '').trim(),
-                        phone: String(n['PHONE'] || '').trim(),
-                        hub: String(n['ASSIGNED CITY'] || 'All').trim(),
-                        password: String(n['PASSWORD'] || '').trim(),
-                        status: String(n['STATUS'] || 'Active').trim()
-                    };
-                }).filter(e => e.email && e.status.toLowerCase() !== 'inactive');
-                if (mapped.length > 0) {
-                    employees = mapped;
-                    saveLocalState();
+                try {
+                    await fetch(DEFAULT_OWNER_SHEET_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        keepalive: true,
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ sheetName, action, rows })
+                    });
+                    return { ok: true, opaque: true };
+                } catch (fallbackErr) {
+                    return { ok: false, error: String(fallbackErr) };
                 }
             }
         }
@@ -3055,6 +2816,236 @@
                 if (statusEl) statusEl.textContent = `Status: Synced at ${getNepalTimestampString()}`;
                 if (notify) showToast('All Google Sheets synced successfully!', 'success');
             });
+        }
+
+        function inferCityFromAddress(addr) {
+            const lower = String(addr || '').toLowerCase();
+            if (lower.includes('biratnagar') || lower.includes('brt') || lower.includes('traffic chowk') || lower.includes('kanchanbari')) {
+                return 'Biratnagar';
+            }
+            return 'Dharan';
+        }
+
+        async function pullSingleCategoryFromGoogle(category, btnEl = null) {
+            if (btnEl) btnEl.disabled = true;
+            const sheetName = SHEET_TABS[category] || 'OWNER';
+            const res = await fetchSheetViaJsonpOrFetch({
+                sheet: sheetName,
+                includeDrive: category === 'Rentals' ? '1' : '0'
+            });
+            if (btnEl) btnEl.disabled = false;
+            if (!res || !res.ok || !Array.isArray(res.rows)) return;
+
+            if (category === 'Rentals') {
+                lastDriveDiagnostics = {
+                    folders: res.drivePhotoFolders || [],
+                    keys: res.driveMatchedKeys || [],
+                    map: res.drivePhotoMap || {},
+                    error: res.driveError || null,
+                    hasNewScript: true
+                };
+                if (res.officialQrUrl) {
+                    window.__driveOfficialQrUrl = res.officialQrUrl;
+                    try { localStorage.setItem(OFFICIAL_QR_STORAGE_KEY, res.officialQrUrl); } catch (e) {}
+                }
+            }
+
+            const mapped = res.rows.map((r, idx) => {
+                const n = {};
+                Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
+                const id = String(n['ID'] || '').trim().toUpperCase() || `${category[0]}${String(idx + 1).padStart(3, '0')}`;
+                const drivePhotos = Array.isArray(r['_PHOTOS']) ? r['_PHOTOS'] : (lastDriveDiagnostics.map[id] || []);
+                const sheetPhoto = String(n['PHOTO'] || '').trim();
+                const allPhotos = [...new Set([...drivePhotos, ...(sheetPhoto ? [sheetPhoto] : [])])];
+
+                if (category === 'Rentals') {
+                    const addr = String(n['ADDRESS'] || 'Dharan').trim();
+                    const pType = String(n['PROPERTY TYPE'] || 'Flat').trim();
+                    const title = String(n['NAME'] || `${pType} — ${addr}`).trim();
+                    return {
+                        id,
+                        sn: String(n['S.N.'] || idx + 1),
+                        category: 'Rentals',
+                        subtype: pType,
+                        title,
+                        city: inferCityFromAddress(addr),
+                        neighborhood: addr,
+                        price: parseFloat(String(n['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                        priceUnit: '/ month',
+                        utilities: String(n['UTILITIES'] || '').trim(),
+                        parking: String(n['PARKING SPACE'] || '').trim(),
+                        videoUrl: String(n['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
+                        photoUrl: allPhotos[0] || '',
+                        photos: allPhotos,
+                        rowColor: String(r['_ROW_COLOR'] || 'white').toLowerCase(),
+                        isAvailable: r['_IS_AVAILABLE'] !== false,
+                        verified: true,
+                        description: `${pType} at ${addr}. Utilities: ${n['UTILITIES'] || 'Standard'}. Parking: ${n['PARKING SPACE'] || 'Available'}.`
+                    };
+                }
+                if (category === 'Jobs') {
+                    const addr = String(n['ADDRESS'] || 'Dharan').trim();
+                    return {
+                        id,
+                        sn: String(n['S.N.'] || idx + 1),
+                        category: 'Jobs',
+                        subtype: String(n['SHIFT TYPE'] || 'Full-Time Job').trim(),
+                        title: String(n['JOB TITLE'] || 'Local Position').trim(),
+                        city: inferCityFromAddress(addr),
+                        neighborhood: addr,
+                        price: parseFloat(String(n['SALARY'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                        priceUnit: '/ month',
+                        requirements: String(n['REQUIREMENTS'] || '').trim(),
+                        company: String(n['COMPANY'] || 'HomeLink Partner').trim(),
+                        videoUrl: String(n['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
+                        photoUrl: sheetPhoto,
+                        photos: sheetPhoto ? [sheetPhoto] : [],
+                        rowColor: String(r['_ROW_COLOR'] || 'white').toLowerCase(),
+                        isAvailable: r['_IS_AVAILABLE'] !== false,
+                        verified: true,
+                        description: String(n['REQUIREMENTS'] || 'Verified local job opening.').trim()
+                    };
+                }
+                const addr = String(n['ADDRESS'] || 'Dharan').trim();
+                return {
+                    id,
+                    sn: String(n['S.N.'] || idx + 1),
+                    category: 'Services',
+                    subtype: String(n['SERVICE TYPE'] || 'Plumbing & Sanitary').trim(),
+                    title: `${n['SERVICE TYPE'] || 'Home Service'} — ${n['TECHNICIAN'] || 'Verified Pro'}`,
+                    city: inferCityFromAddress(addr),
+                    neighborhood: addr,
+                    price: parseFloat(String(n['RATE'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                    priceUnit: 'inspection',
+                    availability: String(n['AVAILABILITY'] || 'Same-Day Service').trim(),
+                    skills: String(n['SKILLS'] || '').trim(),
+                    technician: String(n['TECHNICIAN'] || 'Verified Technician').trim(),
+                    videoUrl: String(n['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
+                    photoUrl: sheetPhoto,
+                    photos: sheetPhoto ? [sheetPhoto] : [],
+                    rowColor: String(r['_ROW_COLOR'] || 'white').toLowerCase(),
+                    isAvailable: r['_IS_AVAILABLE'] !== false,
+                    verified: true,
+                    description: String(n['SKILLS'] || 'Background-verified local technician.').trim()
+                };
+            });
+
+            if (mapped.length > 0) {
+                listings = [...listings.filter(l => l.category !== category), ...mapped];
+                saveLocalState();
+                renderAllViews();
+            }
+        }
+
+        async function pullPendingListingsFromGoogle(notify = false, btnEl = null) {
+            if (btnEl) btnEl.disabled = true;
+            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.PendingListings });
+            if (btnEl) btnEl.disabled = false;
+            if (res && res.ok && Array.isArray(res.rows)) {
+                pendingSubmissions = res.rows.map((r, idx) => {
+                    const n = {};
+                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
+                    const cid = String(n['CID'] || n['PID'] || `C00${idx + 1}`).trim();
+                    const addr = String(n['ADDRESS'] || '').trim();
+                    return {
+                        uid: `${cid}_${idx}_${addr}`,
+                        cid,
+                        propertyType: String(n['PROPERTY TYPE'] || 'ROOM').trim(),
+                        propertyDetails: String(n['PROPERTY DETAILS'] || n['CUSTOMER NAME'] || '').trim(),
+                        price: parseFloat(String(n['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                        address: addr,
+                        utilities: String(n['UTILITIES'] || '').trim(),
+                        parking: String(n['PARKING SPACE'] || '').trim(),
+                        contactName: String(n['CONTACT NAME'] || '').trim(),
+                        phone: String(n['PHONE'] || '').trim(),
+                        email: String(n['EMAIL'] || '').trim(),
+                        submittedAt: String(n['SUBMITTED AT'] || '').trim()
+                    };
+                });
+                saveLocalState();
+                renderAllViews();
+                if (notify) showToast(`Synced ${pendingSubmissions.length} pending owner submissions.`, 'success');
+            }
+        }
+
+        async function pullBookingsFromGoogle(notify = false, btnEl = null) {
+            if (btnEl) btnEl.disabled = true;
+            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.Bookings });
+            if (btnEl) btnEl.disabled = false;
+            if (res && res.ok && Array.isArray(res.rows)) {
+                queries = res.rows.map((r, idx) => {
+                    const n = {};
+                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
+                    const rawStatus = String(n['STATUS'] || 'PENDING').trim().toUpperCase();
+                    const status = rawStatus === 'ACCEPTED' ? 'Accepted' : rawStatus === 'REJECTED' ? 'Rejected' : 'Pending';
+                    return {
+                        id: String(n['BOOKING ID'] || `BK-${1000 + idx}`).trim(),
+                        customerId: String(n['CUSTOMER ID'] || '').trim(),
+                        customerName: String(n['CUSTOMER NAME'] || '').trim(),
+                        phone: String(n['PHONE'] || '').trim(),
+                        email: String(n['EMAIL'] || '').trim(),
+                        category: String(n['LISTING TYPE'] || 'Rentals').trim(),
+                        listingId: String(n['PROPERTY ID'] || n['LISTING ID'] || '').trim().toUpperCase(),
+                        listingTitle: String(n['LISTING NAME'] || '').trim(),
+                        preferredDate: String(n['PREFERRED DATE'] || '').trim(),
+                        message: String(n['NOTES'] || '').trim(),
+                        city: inferCityFromAddress(n['LISTING NAME'] || ''),
+                        status,
+                        createdAt: String(n['CREATED AT'] || '').trim()
+                    };
+                });
+                saveLocalState();
+                renderAllViews();
+                if (notify) showToast(`Synced ${queries.length} bookings from BOOKINGS sheet.`, 'success');
+            }
+        }
+
+        async function pullStaffAccountsFromGoogle() {
+            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.Staff });
+            if (res && res.ok && Array.isArray(res.rows) && res.rows.length > 0) {
+                const parsed = res.rows.map(r => {
+                    const n = {};
+                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
+                    return {
+                        code: String(n['EMP CODE'] || '').trim(),
+                        role: String(n['ROLE'] || 'Employee').trim(),
+                        name: String(n['FULL NAME'] || '').trim(),
+                        email: String(n['EMAIL'] || '').trim(),
+                        phone: String(n['PHONE'] || '').trim(),
+                        hub: String(n['ASSIGNED CITY'] || 'All').trim(),
+                        password: String(n['PASSWORD'] || '').trim(),
+                        status: String(n['STATUS'] || 'Active').trim()
+                    };
+                }).filter(e => e.email && e.password);
+                if (parsed.length > 0) {
+                    employees = parsed;
+                    saveLocalState();
+                    renderHomeEmployeesSection();
+                }
+            }
+        }
+
+        async function fetchOfficialQrFromDrive(forceRefresh = false) {
+            const qrImg = document.getElementById('homelink-official-qr-img');
+            const cached = localStorage.getItem(OFFICIAL_QR_STORAGE_KEY);
+            if (cached && !forceRefresh) {
+                window.__driveOfficialQrUrl = cached;
+                if (qrImg && !qrImg.src) qrImg.src = cached;
+            }
+            const res = await fetchSheetViaJsonpOrFetch({
+                sheet: SHEET_TABS.Rentals,
+                includeDrive: '1',
+                forceRefresh: forceRefresh ? '1' : '0'
+            });
+            if (res && res.officialQrUrl) {
+                window.__driveOfficialQrUrl = res.officialQrUrl;
+                try { localStorage.setItem(OFFICIAL_QR_STORAGE_KEY, res.officialQrUrl); } catch (e) {}
+                if (qrImg) {
+                    qrImg.classList.remove('hidden');
+                    qrImg.src = res.officialQrUrl;
+                }
+                document.getElementById('homelink-official-qr-placeholder')?.classList.add('hidden');
+            }
         }
 
         function pullFromOwnerGoogleSheet(btnEl = null) {
@@ -3736,25 +3727,66 @@
             document.getElementById('book-now-form-wrapper')?.classList.add('hidden');
         }
 
-        function handlePaymentProofPreview(input) {
+        let uploadedBookingProofBase64 = '';
+
+        function compressImageFileToJpegDataUrl(file, maxDim = 1280, quality = 0.82) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const rawDataUrl = String(e.target.result || '');
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve(rawDataUrl);
+                    img.src = rawDataUrl;
+                };
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handlePaymentProofPreview(input) {
             const file = input?.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const wrap = document.getElementById('inq-proof-preview-wrap');
-                const img = document.getElementById('inq-proof-preview-img');
-                const name = document.getElementById('inq-proof-file-name');
-                if (img) img.src = e.target.result;
-                if (name) name.textContent = file.name;
-                wrap?.classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
+            if (!file) {
+                uploadedBookingProofBase64 = '';
+                return;
+            }
+            const compressed = await compressImageFileToJpegDataUrl(file, 1280, 0.82);
+            uploadedBookingProofBase64 = compressed;
+            const wrap = document.getElementById('inq-proof-preview-wrap');
+            const img = document.getElementById('inq-proof-preview-img');
+            const name = document.getElementById('inq-proof-file-name');
+            if (img) img.src = uploadedBookingProofBase64;
+            if (name) name.textContent = file.name;
+            wrap?.classList.remove('hidden');
         }
 
         async function handleCustomerInquirySubmit(event) {
             event.preventDefault();
             const item = listings.find(l => l.id === activeDetailListingId);
             if (!item) return;
+
+            const proofInput = document.getElementById('inq-proof-file');
+            if (!uploadedBookingProofBase64 && proofInput?.files?.[0]) {
+                uploadedBookingProofBase64 = await compressImageFileToJpegDataUrl(proofInput.files[0], 1280, 0.82);
+            }
 
             const submitBtn = document.getElementById('booking-submit-btn');
             const spinner = document.getElementById('booking-submit-spinner');
@@ -3766,7 +3798,7 @@
             if (btnText) btnText.textContent = 'Submitting Booking & Proof...';
             if (statusBox) {
                 statusBox.className = 'mt-5 p-4 rounded-2xl border border-indigo-200 bg-indigo-50/80 text-indigo-900 flex items-center gap-3 text-xs sm:text-sm font-bold';
-                statusBox.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-xl text-brand-600"></i><span>Buffering... Recording your booking &amp; receipt in the database without leaving this page.</span>`;
+                statusBox.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-xl text-brand-600"></i><span>Submitting your booking request and verifying your payment receipt...</span>`;
                 statusBox.classList.remove('hidden');
             }
 
@@ -3778,6 +3810,7 @@
             const gender = document.getElementById('inq-gender').value;
             const preferredDate = document.getElementById('inq-checkin-date').value;
             const remarks = document.getElementById('inq-message').value.trim();
+            const proofDataUrl = uploadedBookingProofBase64;
 
             const bookingId = 'BK-' + String(Date.now()).slice(-6);
             const createdAt = getNepalTimestampString();
@@ -3801,7 +3834,7 @@
             queries.unshift(bookingObj);
             saveLocalState();
 
-            await postRowsToGoogleSheet(SHEET_TABS.Bookings, [{
+            const syncResult = await postRowsToGoogleSheet(SHEET_TABS.Bookings, [{
                 'BOOKING ID': bookingId,
                 'CUSTOMER ID': bookingObj.customerId,
                 'CUSTOMER NAME': name,
@@ -3813,14 +3846,15 @@
                 'PREFERRED DATE': preferredDate,
                 'NOTES': fullNotes,
                 'STATUS': 'PENDING',
-                'CREATED AT': createdAt
+                'CREATED AT': createdAt,
+                '_UPLOAD_PROOF': proofDataUrl ? [proofDataUrl] : []
             }]);
 
-            await new Promise(r => setTimeout(r, 450));
             if (submitBtn) submitBtn.disabled = false;
             spinner?.classList.add('hidden');
             if (btnText) btnText.textContent = 'Confirm Booking & Submit Proof';
 
+            uploadedBookingProofBase64 = '';
             closeBookNowSection();
             event.target.reset();
             document.getElementById('inq-proof-preview-wrap')?.classList.add('hidden');
@@ -3831,21 +3865,15 @@
                     <i class="ph-fill ph-check-circle text-2xl text-emerald-600 shrink-0 mt-0.5"></i>
                     <div>
                         <div class="font-extrabold text-sm sm:text-base">Booking Confirmed (${escapeHtml(bookingId)})</div>
-                        <p class="text-emerald-800 mt-0.5">Your booking for <strong>${escapeHtml(item.id)}</strong> and payment proof have been recorded. Our coordinator will contact <strong>${escapeHtml(phone)}</strong> shortly.</p>
+                        <p class="text-emerald-800 mt-0.5">Your booking for <strong>${escapeHtml(item.id)}</strong> and payment proof have been received. Our coordinator will contact <strong>${escapeHtml(phone)}</strong> shortly.</p>
                     </div>
                 `;
                 statusBox.classList.remove('hidden');
             }
-            showToast(`Booking ${bookingId} confirmed!`, 'success');
-        }
-
-        function handleJobCvFileChange(input) {
-            const file = input?.files?.[0];
-            const badge = document.getElementById('job-app-cv-badge');
-            const nameEl = document.getElementById('job-app-cv-filename');
-            if (file && badge && nameEl) {
-                nameEl.textContent = file.name;
-                badge.classList.remove('hidden');
+            if (syncResult && syncResult.ok === false) {
+                showToast(`Saved locally, but sync reported: ${syncResult.error}`, 'warning');
+            } else {
+                showToast(`Booking ${bookingId} & payment proof submitted!`, 'success');
             }
         }
 
@@ -3944,6 +3972,64 @@
             const radio = document.querySelector(`input[name="category"][value="${category}"]`);
             if (radio) radio.checked = true;
             updateFormFieldsForCategory(category);
+        }
+
+        function updateFormFieldsForCategory(category) {
+            const isRental = category === 'Rentals';
+            document.getElementById('rental-owner-sheet-fields')?.classList.toggle('hidden', !isRental);
+            document.getElementById('non-rental-standard-fields')?.classList.toggle('hidden', isRental);
+            if (isRental) {
+                const selectedType = document.querySelector('input[name="rentalPropertyType"]:checked')?.value || 'ROOM';
+                handleRentalPropertyTypeChange(selectedType);
+            }
+        }
+
+        function handleRentalPropertyTypeChange(pType) {
+            const label = document.getElementById('rental-suboption-label');
+            const container = document.getElementById('rental-suboption-container');
+            if (!container) return;
+            if (label) label.textContent = `SELECT ${pType} CONFIGURATION *`;
+            const opts = RENTAL_SUBOPTIONS_MAP[pType] || [pType];
+            container.innerHTML = opts.map((opt, idx) => `
+                <label class="cursor-pointer">
+                    <input type="radio" name="rentalSubOption" value="${escapeHtml(opt)}" ${idx === 0 ? 'checked' : ''} class="peer sr-only">
+                    <div class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-900 text-slate-700 text-center font-extrabold text-xs transition">
+                        ${escapeHtml(opt)}
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        async function handleRentalPhotoFileSelect(input) {
+            const files = Array.from(input?.files || []);
+            uploadedRentalPhotoBase64List = [];
+            const preview = document.getElementById('rental-photo-file-preview');
+            if (!files.length) {
+                preview?.classList.add('hidden');
+                return;
+            }
+            for (const f of files.slice(0, 6)) {
+                const compressed = await compressImageFileToJpegDataUrl(f, 1280, 0.82);
+                if (compressed) uploadedRentalPhotoBase64List.push(compressed);
+            }
+            if (preview) {
+                preview.classList.remove('hidden');
+                preview.innerHTML = uploadedRentalPhotoBase64List.map((src, i) => `
+                    <img src="${src}" alt="Preview ${i + 1}" class="w-16 h-16 rounded-xl object-cover border border-indigo-200 shadow-xs">
+                `).join('');
+            }
+        }
+
+        function handleJobCvFileChange(input) {
+            const file = input?.files?.[0];
+            const badge = document.getElementById('job-app-cv-badge');
+            const nameEl = document.getElementById('job-app-cv-filename');
+            if (!file) {
+                badge?.classList.add('hidden');
+                return;
+            }
+            if (nameEl) nameEl.textContent = file.name;
+            badge?.classList.remove('hidden');
         }
 
         function cancelEditOrGoBack() {
