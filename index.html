@@ -996,12 +996,12 @@
                                     <i class="ph-fill ph-shield-check"></i> Employee &amp; Admin Portal
                                 </span>
                                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Employee Login</h2>
-                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Sign in using your assigned company email and password.</p>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Sign in using your Employee ID (e.g., E001) or company email and password.</p>
                             </div>
                             <form onsubmit="handleUnifiedStaffAndOwnerLogin(event)" class="space-y-4">
                                 <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Company Gmail Address *</label>
-                                    <input type="email" id="staff-unified-email" required placeholder="Enter your assigned company email" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base font-medium bg-white">
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Employee ID or Company Gmail *</label>
+                                    <input type="text" id="staff-unified-email" required placeholder="Enter Employee ID (e.g., E001) or company email" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base font-medium bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Assigned Password *</label>
@@ -2152,10 +2152,10 @@
             const submitBtn = document.getElementById('staff-unified-submit-btn');
             if (submitBtn) submitBtn.disabled = true;
 
-            const email = document.getElementById('staff-unified-email').value.trim().toLowerCase();
+            const identifier = document.getElementById('staff-unified-email').value.trim().toLowerCase();
             const password = document.getElementById('staff-unified-password').value.trim();
 
-            const syncRes = await pullStaffAccountsFromGoogle(false);
+            await pullStaffAccountsFromGoogle(false);
             if (submitBtn) submitBtn.disabled = false;
 
             if (!appState.staffAccounts.length) {
@@ -2164,10 +2164,12 @@
             }
 
             const match = appState.staffAccounts.find(acc =>
-                acc.email === email && String(acc.password || '').trim() === password
+                (String(acc.email || '').trim().toLowerCase() === identifier ||
+                 String(acc.code || '').trim().toLowerCase() === identifier) &&
+                String(acc.password || '').trim() === password
             );
             if (!match) {
-                showToast('Invalid employee email or password in STAFF_ACCOUNTS.', 'error');
+                showToast('Invalid Employee ID / email or password in STAFF_ACCOUNTS.', 'error');
                 return;
             }
             if (String(match.status || 'Active').toLowerCase() === 'inactive') {
@@ -2191,13 +2193,16 @@
         }
 
         function openStaffPortal() {
-            if (!appState.currentUser || !['Employee', 'Owner', 'Admin'].includes(appState.currentUser.role)) {
+            const roleNorm = String((appState.currentUser && appState.currentUser.role) || '').trim().toLowerCase();
+            const isAuthorizedStaff = ['employee', 'owner', 'admin', 'staff'].includes(roleNorm);
+            if (!appState.currentUser || !isAuthorizedStaff) {
                 openLoginPage('staff');
                 return;
             }
             navigateTo('page-staff-dashboard');
-            pullAllSheetsFromGoogle(false);
+            switchStaffTab(appState.activeStaffTab || 'rental-queries');
             renderStaffDashboard();
+            pullAllSheetsFromGoogle(false);
         }
 
         // ==========================================
