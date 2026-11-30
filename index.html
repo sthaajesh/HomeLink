@@ -1532,17 +1532,13 @@
         }
 
         function applyBrandLogoToDom(logoUrl) {
-            const cleanUrl = String(logoUrl || '').startsWith('data:')
-                ? String(logoUrl).trim()
-                : normalizeDriveImageUrl(logoUrl, 256);
+            const cleanUrl = normalizeDriveImageUrl(logoUrl, 400);
             if (!cleanUrl) return;
             window.__driveOfficialLogoUrl = cleanUrl;
             try { localStorage.setItem(OFFICIAL_LOGO_STORAGE_KEY, cleanUrl); } catch (e) {}
             const headerImg = document.getElementById('header-brand-logo-img');
             const headerFallback = document.getElementById('header-brand-logo-fallback');
             if (headerImg) {
-                headerImg.decoding = 'sync';
-                headerImg.fetchPriority = 'high';
                 headerImg.src = cleanUrl;
                 headerImg.classList.remove('hidden');
                 headerFallback?.classList.add('hidden');
@@ -1585,8 +1581,7 @@
                         error: res.driveError || null
                     };
                     if (res.officialQrUrl) applyOfficialQrToDom(res.officialQrUrl);
-                    if (res.officialLogoDataUrl) applyBrandLogoToDom(res.officialLogoDataUrl);
-                    else if (res.officialLogoUrl) applyBrandLogoToDom(res.officialLogoUrl);
+                    if (res.officialLogoUrl) applyBrandLogoToDom(res.officialLogoUrl);
                 }
 
                 const driveMap = res.drivePhotoMap || {};
@@ -1682,8 +1677,7 @@
                 includeDrive: '1',
                 forceRefresh: forceRefresh ? '1' : '0'
             });
-            if (res && res.officialLogoDataUrl) applyBrandLogoToDom(res.officialLogoDataUrl);
-            else if (res && res.officialLogoUrl) applyBrandLogoToDom(res.officialLogoUrl);
+            if (res && res.officialLogoUrl) applyBrandLogoToDom(res.officialLogoUrl);
             if (res && res.officialQrUrl) {
                 applyOfficialQrToDom(res.officialQrUrl);
                 return res.officialQrUrl;
