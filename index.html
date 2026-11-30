@@ -162,21 +162,11 @@
                 </button>
             </nav>
 
-            <!-- Right: Integrated Demo Role Switcher + Saved + Auth Controls -->
+            <!-- Right: Saved + Auth Controls -->
             <div class="flex items-center gap-1 sm:gap-1.5 lg:gap-2 shrink-0">
                 <button type="button" onclick="navigateTo('page-search-results')" class="lg:hidden p-2 sm:p-2.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition shrink-0" title="Search">
                     <i class="ph-bold ph-magnifying-glass text-lg sm:text-xl"></i>
                 </button>
-
-                <div class="hidden md:flex items-center bg-slate-100/90 hover:bg-indigo-50/70 rounded-xl px-2.5 py-1.5 border border-slate-200/90 hover:border-indigo-300 transition shadow-xs shrink-0">
-                    <i class="ph-fill ph-user-switch text-brand-600 text-sm mr-1.5"></i>
-                    <select id="header-role-select" onchange="handleHeaderRoleSwitch(this.value)" class="bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none cursor-pointer max-w-[125px] xl:max-w-none">
-                        <option value="guest">Guest Mode</option>
-                        <option value="customer">Customer</option>
-                        <option value="employee">Employee (ID 021)</option>
-                        <option value="admin">Owner</option>
-                    </select>
-                </div>
 
                 <button type="button" onclick="openSavedListingsPage()" class="relative p-2 sm:p-2.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition flex items-center gap-1 text-xs font-bold shrink-0" title="Saved Listings">
                     <i id="header-saved-icon" class="ph-bold ph-bookmark-simple text-lg sm:text-xl"></i>
@@ -189,23 +179,12 @@
 
         <!-- Mobile Slide-Down Navigation Drawer -->
         <div id="mobile-drawer" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-xl">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div class="flex items-center justify-between bg-slate-100 p-2 rounded-xl">
-                    <span class="text-xs font-extrabold text-slate-500 pl-1">Demo Role:</span>
-                    <select id="mobile-role-select" onchange="handleHeaderRoleSwitch(this.value); toggleMobileDrawer(false);" class="bg-white text-slate-800 text-xs font-extrabold rounded-xl px-3 py-1.5 border border-slate-200 shadow-xs cursor-pointer">
-                        <option value="guest">Guest Preview</option>
-                        <option value="customer">Customer Login</option>
-                        <option value="employee">Employee (ID 021)</option>
-                        <option value="admin">Owner Account</option>
-                    </select>
-                </div>
-                <div class="flex items-center justify-between bg-slate-100 p-1.5 rounded-xl">
-                    <span class="text-xs font-extrabold text-slate-500 pl-2">City Hub:</span>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="setGlobalCity('All')" class="city-sync-btn-All px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-brand-600 shadow-sm">All</button>
-                        <button type="button" onclick="setGlobalCity('Dharan')" class="city-sync-btn-Dharan px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600">Dharan</button>
-                        <button type="button" onclick="setGlobalCity('Biratnagar')" class="city-sync-btn-Biratnagar px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600">BRT</button>
-                    </div>
+            <div class="flex items-center justify-between bg-slate-100 p-2 rounded-xl">
+                <span class="text-xs font-extrabold text-slate-500 pl-2">City Hub:</span>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="setGlobalCity('All')" class="city-sync-btn-All px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-brand-600 shadow-sm">All</button>
+                    <button type="button" onclick="setGlobalCity('Dharan')" class="city-sync-btn-Dharan px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600">Dharan</button>
+                    <button type="button" onclick="setGlobalCity('Biratnagar')" class="city-sync-btn-Biratnagar px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600">BRT</button>
                 </div>
             </div>
 
@@ -310,7 +289,7 @@
                         <i class="ph-fill ph-cursor-click text-base"></i> 2. Select Your Service
                     </span>
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Tap a Portal to Begin</h2>
-                    <p class="text-sm sm:text-base lg:text-lg text-slate-500 mt-1.5">Sign in or switch to Customer role to unlock Rentals, Local Jobs, or Verified Home Services</p>
+                    <p class="text-sm sm:text-base lg:text-lg text-slate-500 mt-1.5">Sign in or create an account to unlock Rentals, Local Jobs, or Verified Home Services</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -588,35 +567,119 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div id="search-auth-gate" class="hidden"></div>
-
-                <div id="search-results-content">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-                        <div id="search-results-count-badge" class="text-base sm:text-lg font-extrabold text-slate-800">Found 0 results</div>
-                        <select id="search-page-sort" onchange="syncSearchPageFilters()" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm sm:text-base font-bold text-slate-700 shadow-xs cursor-pointer">
-                            <option value="newest">Sort: Featured &amp; Newest</option>
-                            <option value="price-asc">Price / Rate: Low to High</option>
-                            <option value="price-desc">Price / Rate: High to Low</option>
-                        </select>
-                    </div>
-
-                    <div id="search-page-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-
-                    <div id="search-page-empty" class="hidden my-8 bg-white border-2 border-dashed border-slate-300 rounded-3xl p-8 sm:p-12 text-center max-w-xl mx-auto">
-                        <div class="w-16 h-16 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-4 text-3xl">
-                            <i class="ph-bold ph-house-simple"></i>
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                            <button type="button" onclick="switchLoginRoleTab('customer')" id="login-tab-customer" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-brand-600 shadow-sm transition">
+                                Customer Sign In / Up
+                            </button>
+                            <button type="button" onclick="switchLoginRoleTab('staff')" id="login-tab-staff" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition">
+                                Employee Login
+                            </button>
                         </div>
-                        <h3 id="search-empty-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">No Available Listings Found</h3>
-                        <p id="search-empty-desc" class="text-sm sm:text-base text-slate-500 mt-2 mb-6">
-                            We couldn't find any currently available flats, rooms, jobs, or services matching your search term (booked/accepted properties are automatically hidden from public view).
-                        </p>
-                        <div class="flex flex-wrap items-center justify-center gap-3">
-                            <button type="button" onclick="clearSearchPageFilters()" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm sm:text-base font-bold transition">
-                                Show All Available Listings
-                            </button>
-                            <button type="button" onclick="openPostPage('Rentals')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm sm:text-base font-bold transition">
-                                + Post a Property / Requirement
-                            </button>
+
+                        <div id="login-box-customer" class="space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-brand-700 text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                                        <i class="ph-fill ph-user-circle"></i> Customer Account
+                                    </span>
+                                    <h2 id="cust-auth-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">Create Account or Sign In</h2>
+                                    <p id="cust-auth-sub" class="text-xs sm:text-sm text-slate-500 mt-0.5">Instant account access for Rentals, Jobs &amp; Home Services.</p>
+                                </div>
+
+                                <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                                    <button type="button" id="cust-mode-signup-btn" onclick="switchCustomerAuthMode('signup')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-brand-600 shadow-xs transition">
+                                        New Account
+                                    </button>
+                                    <button type="button" id="cust-mode-signin-btn" onclick="switchCustomerAuthMode('signin')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">
+                                        Sign In
+                                    </button>
+                                </div>
+                            </div>
+
+                            <form id="cust-signup-form" onsubmit="handleCustomerDirectAuthSubmit(event, 'signup')" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name *</label>
+                                        <input type="text" id="cust-inp-name" required placeholder="e.g., Aarav Shrestha" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-600 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone Number *</label>
+                                        <input type="tel" id="cust-inp-phone" required maxlength="10" pattern="9[78][0-9]{8}" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" title="Enter a 10-digit phone number starting with 97 or 98 followed by 8 digits" placeholder="98XXXXXXXX" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-mono text-slate-900 focus:border-brand-600 focus:outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address</label>
+                                        <input type="email" id="cust-inp-email" placeholder="you@gmail.com (optional)" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-600 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">City *</label>
+                                        <select id="cust-inp-city" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 cursor-pointer">
+                                            <option value="Dharan">Dharan</option>
+                                            <option value="Biratnagar">Biratnagar</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Create Password *</label>
+                                    <input type="password" id="cust-inp-password" required minlength="4" placeholder="Create a password (min 4 characters)" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-brand-600 focus:outline-none">
+                                </div>
+
+                                <button type="submit" id="cust-signup-submit-btn" class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] disabled:opacity-65 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2">
+                                    <span>Create Account</span>
+                                    <i class="ph-bold ph-user-plus"></i>
+                                </button>
+                            </form>
+
+                            <form id="cust-signin-form" onsubmit="handleCustomerDirectAuthSubmit(event, 'signin')" class="hidden space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Registered Phone Number or Email *</label>
+                                    <input type="text" id="cust-signin-identifier" required placeholder="Enter your phone number (e.g., 98XXXXXXXX) or email" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 focus:border-brand-600 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Password *</label>
+                                    <input type="password" id="cust-signin-password" required placeholder="Enter your account password" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 focus:border-brand-600 focus:outline-none">
+                                </div>
+                                <button type="submit" id="cust-signin-submit-btn" class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] disabled:opacity-65 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2">
+                                    <span>Sign In to My Account</span>
+                                    <i class="ph-bold ph-sign-in"></i>
+                                </button>
+                            </form>
+
+                            <div class="flex items-center justify-center pt-2 border-t border-slate-100 text-xs text-slate-500">
+                                <span class="flex items-center gap-1.5 font-semibold text-emerald-700">
+                                    <i class="ph-fill ph-check-circle text-base"></i> Verified Customer Portal Access
+                                </span>
+                            </div>
+                        </div>
+
+                        <div id="login-box-staff" class="hidden space-y-5">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+                                    <i class="ph-fill ph-shield-check"></i> Employee &amp; Admin Portal
+                                </span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Employee Login</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Sign in using your assigned company email and password.</p>
+                            </div>
+                            <form onsubmit="handleUnifiedStaffAndOwnerLogin(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Company Gmail Address *</label>
+                                    <input type="email" id="staff-unified-email" required placeholder="Enter your assigned company email" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base font-medium bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Assigned Password *</label>
+                                    <input type="password" id="staff-unified-password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base bg-white">
+                                </div>
+                                <div class="pt-1">
+                                    <button type="submit" id="staff-unified-submit-btn" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-65 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
+                                        <span>Sign In to Staff / Owner Portal</span>
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -1470,8 +1533,8 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
                         <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
                             <button type="button" onclick="switchLoginRoleTab('customer')" id="login-tab-customer" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-brand-600 shadow-sm transition">
                                 Customer Sign In / Up
@@ -1488,7 +1551,7 @@
                                         <i class="ph-fill ph-user-circle"></i> Customer Account
                                     </span>
                                     <h2 id="cust-auth-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">Create Account or Sign In</h2>
-                                    <p id="cust-auth-sub" class="text-xs sm:text-sm text-slate-500 mt-0.5">Instant local account access for Rentals, Jobs &amp; Home Services.</p>
+                                    <p id="cust-auth-sub" class="text-xs sm:text-sm text-slate-500 mt-0.5">Account access for Rentals, Jobs &amp; Home Services.</p>
                                 </div>
 
                                 <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
@@ -1553,13 +1616,10 @@
                                 </button>
                             </form>
 
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
+                            <div class="flex items-center justify-center pt-2 border-t border-slate-100 text-xs text-slate-500">
                                 <span class="flex items-center gap-1.5 font-semibold text-emerald-700">
-                                    <i class="ph-fill ph-check-circle text-base"></i> Instant Customer Portal Access
+                                    <i class="ph-fill ph-check-circle text-base"></i> Verified Customer Portal Access
                                 </span>
-                                <button type="button" onclick="quickRoleLogin('customer')" class="font-extrabold text-brand-600 hover:text-brand-700">
-                                    Instant Demo →
-                                </button>
                             </div>
                         </div>
 
@@ -1574,596 +1634,19 @@
                             <form onsubmit="handleUnifiedStaffAndOwnerLogin(event)" class="space-y-4">
                                 <div>
                                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Company Gmail Address *</label>
-                                    <input type="email" id="staff-unified-email" required placeholder="e.g., pratima.021@homelink.com.np or owner@homelink.com.np" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base font-medium bg-white">
+                                    <input type="email" id="staff-unified-email" required placeholder="Enter your assigned company email" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base font-medium bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Assigned Password *</label>
                                     <input type="password" id="staff-unified-password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base bg-white">
                                 </div>
-                                <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                                    <button type="submit" id="staff-unified-submit-btn" class="flex-1 py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-65 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
+                                <div class="pt-1">
+                                    <button type="submit" id="staff-unified-submit-btn" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-65 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
                                         <span>Sign In to Staff / Owner Portal</span>
-                                    </button>
-                                    <button type="button" onclick="quickRoleLogin('admin')" class="py-3.5 px-5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm transition">
-                                        1-Click Owner Demo
                                     </button>
                                 </div>
                             </form>
                         </div>
-                    </div>
-
-                    <aside class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-4">
-                        <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-extrabold uppercase">Instant Role Switcher</span>
-                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Customer, Employee &amp; Owner Access</h3>
-                        <p class="text-xs sm:text-sm text-slate-500">Test Customer access (unlocks available listings), Employee IDs (021 / 022), or Owner booking &amp; sheet control:</p>
-                        <div class="space-y-2.5 pt-1">
-                            <button type="button" onclick="quickRoleLogin('customer')" class="w-full p-3.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-extrabold text-sm text-left flex items-center justify-between transition">
-                                <span>1. Customer Account (Aarav)</span>
-                                <i class="ph-bold ph-arrow-right"></i>
-                            </button>
-                            <button type="button" onclick="quickRoleLogin('employee', '021')" class="w-full p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-extrabold text-sm text-left flex items-center justify-between transition">
-                                <span id="quick-emp-021-label">2. Employee ID 021 (Pratima Rai)</span>
-                                <i class="ph-bold ph-arrow-right"></i>
-                            </button>
-                            <button type="button" onclick="quickRoleLogin('employee', '022')" class="w-full p-3.5 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-900 font-extrabold text-sm text-left flex items-center justify-between transition">
-                                <span id="quick-emp-022-label">3. Employee ID 022 (Rakesh Pokharel)</span>
-                                <i class="ph-bold ph-arrow-right"></i>
-                            </button>
-                            <button type="button" onclick="quickRoleLogin('admin')" class="w-full p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-sm text-left flex items-center justify-between transition">
-                                <span>4. Owner Account (Bookings, Color Status &amp; All Access)</span>
-                                <i class="ph-bold ph-arrow-right"></i>
-                            </button>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </div>
-
-        <!-- ========================================================================
-             VIEW 9: DEDICATED COMPANY ADMIN & EMPLOYEE DASHBOARD (page-staff-dashboard)
-             ======================================================================== -->
-        <div id="page-staff-dashboard" class="page-view hidden">
-            <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 text-white border-b border-slate-800">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                                <span id="staff-role-badge" class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold uppercase">Employee &amp; Admin Portal</span>
-                                <span id="staff-dept-indicator" class="px-3.5 py-1 rounded-full bg-white/10 text-indigo-200 text-xs sm:text-sm font-bold">All Departmental Queues</span>
-                            </div>
-                            <h1 id="staff-dashboard-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">Customer Bookings, Listings &amp; Staff Operations</h1>
-                            <p class="text-sm sm:text-base lg:text-lg text-slate-300 mt-1">Accept customer bookings to mark properties <strong>Green</strong> on the sheet and hide them from public view.</p>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <button type="button" onclick="pullFromOwnerGoogleSheet(this)" class="px-4 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-md">
-                                <i class="ph-bold ph-cloud-arrow-down text-base"></i> Sync Sheet &amp; Bookings
-                            </button>
-                            <button type="button" onclick="openPostPage('Rentals')" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-md">
-                                <i class="ph-bold ph-plus-circle text-base"></i> + Add Listing
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div onclick="switchStaffTab('rental-queries')" role="button" tabindex="0" class="cursor-pointer group bg-white hover:bg-indigo-50/40 p-6 rounded-3xl border-2 border-indigo-200 hover:border-indigo-500 shadow-sm transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-600">1. Rental Bookings</span>
-                            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
-                                <i class="ph-fill ph-key"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span id="stat-rental-queries" class="text-3xl lg:text-4xl font-extrabold text-slate-900">0</span>
-                            <span id="stat-rental-pending" class="text-xs sm:text-sm font-bold text-indigo-600">0 pending</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Approve to mark Green &amp; hide</p>
-                    </div>
-
-                    <div onclick="switchStaffTab('job-queries')" role="button" tabindex="0" class="cursor-pointer group bg-white hover:bg-emerald-50/40 p-6 rounded-3xl border-2 border-emerald-200 hover:border-emerald-500 shadow-sm transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-600">2. Job Applications</span>
-                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
-                                <i class="ph-fill ph-briefcase"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span id="stat-job-queries" class="text-3xl lg:text-4xl font-extrabold text-slate-900">0</span>
-                            <span id="stat-job-pending" class="text-xs sm:text-sm font-bold text-emerald-600">0 pending</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Candidate applications</p>
-                    </div>
-
-                    <div onclick="switchStaffTab('service-queries')" role="button" tabindex="0" class="cursor-pointer group bg-white hover:bg-amber-50/40 p-6 rounded-3xl border-2 border-amber-200 hover:border-amber-500 shadow-sm transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-600">3. Service Bookings</span>
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
-                                <i class="ph-fill ph-wrench"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span id="stat-service-queries" class="text-3xl lg:text-4xl font-extrabold text-slate-900">0</span>
-                            <span id="stat-service-pending" class="text-xs sm:text-sm font-bold text-amber-600">0 pending</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Plumber, Electrician, AC &amp; Painter</p>
-                    </div>
-
-                    <div onclick="switchStaffTab('listings')" role="button" tabindex="0" class="cursor-pointer group bg-white hover:bg-slate-100/70 p-6 rounded-3xl border-2 border-slate-200 hover:border-slate-400 shadow-sm transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-600">4. Unverified &amp; Live Listings</span>
-                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-xl">
-                                <i class="ph-fill ph-buildings"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span id="stat-total-listings" class="text-3xl lg:text-4xl font-extrabold text-slate-900">0</span>
-                            <span class="text-xs sm:text-sm font-bold text-amber-600"><span id="stat-verified-listings">0</span> to authenticate</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5"><span id="stat-total-employees">0</span> active employees</p>
-                    </div>
-                </div>
-
-                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col gap-4">
-                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                        <button type="button" onclick="switchStaffTab('rental-queries')" id="staff-tab-rental-queries" class="shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/20">
-                            <i class="ph-fill ph-key text-base"></i>
-                            <span>1. Rental Bookings</span>
-                            <span id="tab-badge-Rentals" class="px-2 py-0.5 rounded-full text-xs bg-white/20 text-white">0</span>
-                        </button>
-                        <button type="button" onclick="switchStaffTab('job-queries')" id="staff-tab-job-queries" class="shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-indigo-50">
-                            <i class="ph-fill ph-briefcase text-base text-emerald-600"></i>
-                            <span>2. Job Applications</span>
-                            <span id="tab-badge-Jobs" class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800">0</span>
-                        </button>
-                        <button type="button" onclick="switchStaffTab('service-queries')" id="staff-tab-service-queries" class="shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-amber-50">
-                            <i class="ph-fill ph-wrench text-base text-amber-600"></i>
-                            <span>3. Service Bookings</span>
-                            <span id="tab-badge-Services" class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-800">0</span>
-                        </button>
-                        <button type="button" onclick="switchStaffTab('listings')" id="staff-tab-listings" class="shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
-                            <i class="ph-bold ph-list-checks text-base"></i>
-                            <span>4. Pending Field Auth &amp; Listings</span>
-                            <span id="tab-badge-PendingListings" class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-800">0</span>
-                        </button>
-                        <button type="button" onclick="switchStaffTab('employees')" id="staff-tab-employees" class="shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
-                            <i class="ph-bold ph-users-three text-base"></i>
-                            <span>5. Staff Directory</span>
-                        </button>
-                        <button type="button" onclick="switchStaffTab('database')" id="staff-tab-database" class="hidden shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300">
-                            <i class="ph-fill ph-database text-base text-amber-600"></i>
-                            <span>6. Cloud Database Explorer</span>
-                        </button>
-                    </div>
-
-                    <div id="staff-query-filters-bar" class="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-slate-100">
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="text-xs font-extrabold uppercase text-slate-400">Filter Queue:</span>
-                            <select id="staff-filter-city" onchange="setStaffQueryFilters()" class="bg-slate-100/90 hover:bg-indigo-50/70 border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2.5 cursor-pointer">
-                                <option value="All">All Cities (Dharan &amp; BRT)</option>
-                                <option value="Dharan">Dharan Hub Only</option>
-                                <option value="Biratnagar">Biratnagar Hub Only</option>
-                            </select>
-                            <select id="staff-filter-status" onchange="setStaffQueryFilters()" class="bg-slate-100/90 hover:bg-indigo-50/70 border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2.5 cursor-pointer">
-                                <option value="All">All Statuses</option>
-                                <option value="Pending">Pending Approval Only</option>
-                                <option value="Accepted">Accepted (Green on Sheet)</option>
-                                <option value="Rejected">Rejected</option>
-                            </select>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="pullBookingsFromGoogle(true, this)" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-brand-700 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
-                                <i class="ph-bold ph-arrows-clockwise"></i> Refresh BOOKINGS Tab
-                            </button>
-                            <button type="button" onclick="openNewQueryModalForActiveDept()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-                                <i class="ph-bold ph-plus"></i> Log Phone Query
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 1. RENTAL BOOKINGS QUEUE -->
-                <div id="staff-panel-rental-queries" class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-extrabold text-slate-900 text-lg">1. Customer Rental Bookings (Synced with BOOKINGS Sheet)</h3>
-                            <p class="text-xs text-slate-500">Clicking <strong>Accept Booking</strong> sets status to <code>ACCEPTED</code>, marks the property row <strong>Green</strong> on <code>OWNER</code>, and hides it from public view.</p>
-                        </div>
-                    </div>
-                    <div id="staff-rental-queries-list" class="space-y-3"></div>
-                </div>
-
-                <!-- 2. JOB APPLICATIONS QUEUE -->
-                <div id="staff-panel-job-queries" class="hidden bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
-                    <div>
-                        <h3 class="font-extrabold text-slate-900 text-lg">2. Job Applications &amp; Candidate Queries</h3>
-                        <p class="text-xs text-slate-500">Accepting a candidate marks the job row <strong>Green</strong> on <code>JOBS WORKINGS</code> and removes it from public listings.</p>
-                    </div>
-                    <div id="staff-job-queries-list" class="space-y-3"></div>
-                </div>
-
-                <!-- 3. SERVICE BOOKINGS QUEUE -->
-                <div id="staff-panel-service-queries" class="hidden bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
-                    <div>
-                        <h3 class="font-extrabold text-slate-900 text-lg">3. Home Service Bookings &amp; Technician Dispatch</h3>
-                        <p class="text-xs text-slate-500">Accepting a booking marks the service row <strong>Green</strong> on <code>SERVICES WORKINGS</code> until reopened.</p>
-                    </div>
-                    <div id="staff-service-queries-list" class="space-y-3"></div>
-                </div>
-
-                <!-- LOG PHONE QUERY DRAWER -->
-                <div id="staff-log-query-box" class="hidden bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl">
-                    <div class="flex items-center justify-between mb-4">
-                        <div>
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Employee Manual Entry</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold">Log Incoming Customer Phone / Walk-In Booking</h3>
-                        </div>
-                        <button type="button" onclick="toggleStaffLogQueryBox(false)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
-                            <i class="ph-bold ph-x"></i>
-                        </button>
-                    </div>
-                    <form onsubmit="handleStaffManualQuerySubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 text-slate-900">
-                        <select id="manual-q-category" class="rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold">
-                            <option value="Rentals">Rentals</option>
-                            <option value="Jobs">Jobs</option>
-                            <option value="Services">Services</option>
-                        </select>
-                        <select id="manual-q-city" class="rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold">
-                            <option value="Dharan">Dharan</option>
-                            <option value="Biratnagar">Biratnagar</option>
-                        </select>
-                        <input type="text" id="manual-q-name" required placeholder="Customer Name *" class="rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium">
-                        <input type="tel" id="manual-q-phone" required placeholder="Phone Number *" class="rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-mono">
-                        <input type="text" id="manual-q-listing-id" placeholder="Property/Job ID (e.g. D001)" class="rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-mono uppercase">
-                        <div class="flex gap-2">
-                            <input type="text" id="manual-q-message" placeholder="Remarks..." class="flex-1 min-w-0 rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm">
-                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shrink-0">Save</button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- PANEL 4: PENDING PROVIDER SUBMISSIONS (FIELD AUTHENTICATION) + SEPARATED LISTINGS -->
-                <div id="staff-panel-listings" class="hidden space-y-6">
-                    <div class="bg-white rounded-3xl border-2 border-amber-300 overflow-hidden shadow-sm">
-                    <div class="p-5 sm:p-6 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg shadow-sm">
-                                <i class="ph-fill ph-seal-check"></i>
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Step 1 • Field Verification Required (PENDING OWNERS)</span>
-                                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">Owner Submissions Awaiting Employee Location Check (<span id="staff-count-pending-submissions">0</span>)</h4>
-                                <p class="text-xs text-slate-600">Stored in <strong>PENDING OWNERS</strong> first (not shown on website or OWNER sheet yet). Visit location, authenticate, then click <strong>Authenticate &amp; Add to OWNER Sheet</strong>.</p>
-                            </div>
-                        </div>
-                        <button type="button" onclick="pullPendingListingsFromGoogle(true, this)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
-                            <i class="ph-bold ph-arrows-clockwise"></i> Sync PENDING OWNERS
-                        </button>
-                    </div>
-                    <div id="staff-pending-submissions-list" class="p-5 sm:p-6 space-y-3"></div>
-                </div>
-
-                <div id="staff-listings-box-Rentals" class="bg-white rounded-3xl border-2 border-indigo-100 overflow-hidden shadow-sm">
-                    <div class="p-5 sm:p-6 bg-indigo-50/50 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-sm">
-                                <i class="ph-fill ph-house-line"></i>
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Table 4A • OWNER</span>
-                                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">Rental Properties (<span id="staff-count-rentals">0</span>) — White = Public | Green = Booked (Hidden) | Red = Sold Out (Hidden)</h4>
-                            </div>
-                        </div>
-                        <button type="button" onclick="openPostPage('Rentals')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
-                            + Add Rental Property
-                        </button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                                    <th class="py-3.5 px-5">ID</th>
-                                    <th class="py-3.5 px-5">Property Name &amp; Type</th>
-                                    <th class="py-3.5 px-5">Address</th>
-                                    <th class="py-3.5 px-5">Price</th>
-                                    <th class="py-3.5 px-5">Sheet Color &amp; Public Status</th>
-                                    <th class="py-3.5 px-5 text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="staff-listings-tbody-Rentals" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div id="staff-listings-box-Jobs" class="bg-white rounded-3xl border-2 border-emerald-100 overflow-hidden shadow-sm">
-                    <div class="p-5 sm:p-6 bg-emerald-50/50 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg shadow-sm">
-                                <i class="ph-fill ph-briefcase"></i>
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Table 4B • JOBS WORKINGS</span>
-                                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">Local Job Vacancies (<span id="staff-count-jobs">0</span>)</h4>
-                            </div>
-                        </div>
-                        <button type="button" onclick="openPostPage('Jobs')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
-                            + Add Job Vacancy
-                        </button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                                    <th class="py-3.5 px-5">ID</th>
-                                    <th class="py-3.5 px-5">Job Title</th>
-                                    <th class="py-3.5 px-5">Address</th>
-                                    <th class="py-3.5 px-5">Salary</th>
-                                    <th class="py-3.5 px-5">Sheet Color &amp; Public Status</th>
-                                    <th class="py-3.5 px-5 text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="staff-listings-tbody-Jobs" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div id="staff-listings-box-Services" class="bg-white rounded-3xl border-2 border-amber-100 overflow-hidden shadow-sm">
-                    <div class="p-5 sm:p-6 bg-amber-50/50 border-b border-amber-100 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg shadow-sm">
-                                <i class="ph-fill ph-wrench"></i>
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Table 4C • SERVICES WORKINGS</span>
-                                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">Home Service Technicians (<span id="staff-count-services">0</span>)</h4>
-                            </div>
-                        </div>
-                        <button type="button" onclick="openPostPage('Services')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition">
-                            + Add Home Service
-                        </button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                                    <th class="py-3.5 px-5">ID</th>
-                                    <th class="py-3.5 px-5">Service &amp; Technician</th>
-                                    <th class="py-3.5 px-5">Address</th>
-                                    <th class="py-3.5 px-5">Rate</th>
-                                    <th class="py-3.5 px-5">Sheet Color &amp; Public Status</th>
-                                    <th class="py-3.5 px-5 text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="staff-listings-tbody-Services" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-                </div>
-
-                <!-- PANEL 6: OWNER CLOUD DATABASE EXPLORER & GOOGLE SHEET BRIDGE -->
-                <div id="staff-panel-database" class="hidden space-y-6">
-                    <div class="bg-emerald-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-emerald-800/80 space-y-4">
-                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            <div>
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-1.5">
-                                    <i class="ph-fill ph-google-logo"></i> Live Google Sheet Sync (Auto-Connected)
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-extrabold">2-Way Sync with Your Google Sheets</h3>
-                                <p class="text-xs sm:text-sm text-emerald-200/90 mt-0.5">Pulls <strong>OWNER</strong>, <strong>JOBS WORKINGS</strong>, <strong>SERVICES WORKINGS</strong>, <strong>BOOKINGS</strong>, and syncs Green/White/Red row colors.</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="pullAllSheetsFromGoogle(true, this)" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
-                                    <i class="ph-bold ph-cloud-arrow-down"></i> Refresh All Sheets
-                                </button>
-                                <button type="button" onclick="pushAllCategoriesToGoogleSheets(this)" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
-                                    <i class="ph-bold ph-cloud-arrow-up"></i> Push All 3 Sheets
-                                </button>
-                                <button type="button" onclick="testDrivePhotoConnection(this)" class="px-3.5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs sm:text-sm transition">
-                                    Test D001 Drive Photo
-                                </button>
-                                <button type="button" onclick="toggleOwnerRawDebug()" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs sm:text-sm transition">
-                                    Inspect Sheet Payload
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="gsheet-owner-status-line" class="text-xs font-mono text-emerald-300/90">
-                            Status: Auto-connected to your Google Sheet (OWNER, JOBS WORKINGS, SERVICES WORKINGS &amp; BOOKINGS).
-                        </div>
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
-                            <input type="text" id="custom-drive-photo-folder-inp" placeholder="Optional: Paste Google Drive PHOTO Folder Link or ID (e.g., https://drive.google.com/drive/folders/...)" class="flex-1 rounded-xl bg-white/10 border border-white/20 px-3.5 py-2 text-xs text-white placeholder-emerald-200/70 focus:outline-none focus:border-emerald-300">
-                            <button type="button" onclick="saveAndSyncCustomPhotoFolder(this)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition shrink-0">
-                                Save &amp; Sync Folder
-                            </button>
-                        </div>
-                        <div id="gsheet-drive-photo-status" class="text-xs font-mono text-amber-300/95">
-                            Drive PHOTO Folder Status: Scanning Google Drive for property folders (D001, etc.)...
-                        </div>
-                        <pre id="gsheet-owner-raw-debug" class="hidden max-h-48 overflow-auto p-3 rounded-xl bg-black/60 text-[11px] font-mono text-emerald-300"></pre>
-                    </div>
-
-                    <div class="space-y-8">
-                        <!-- DATABASE 0: CUSTOMER BOOKINGS (BOOKINGS SHEET) -->
-                        <section class="bg-white rounded-3xl border-2 border-purple-200 overflow-hidden shadow-sm">
-                            <div class="p-5 sm:p-6 bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center text-2xl shrink-0">
-                                        <i class="ph-fill ph-calendar-check"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-300">Database 0 • Sheet Tab: BOOKINGS</span>
-                                        <h4 class="font-extrabold text-lg sm:text-xl">Customer Bookings Database (<span id="db-count-bookings">0</span> Records)</h4>
-                                        <p class="text-xs text-purple-200/90">Accept = #00ff00 Green (BOOKINGS &amp; OWNER) • Reject = #ff0000 Red (BOOKINGS) • Edit / Delete Synced</p>
-                                    </div>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <input type="search" id="db-search-bookings" oninput="renderOwnerDatabaseExplorer()" placeholder="Search customer, phone, property ID..." class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-purple-200/70 text-xs font-medium focus:outline-none focus:border-purple-300">
-                                    <button type="button" onclick="pullBookingsFromGoogle(true, this)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-down"></i> Pull Bookings
-                                    </button>
-                                    <button type="button" onclick="pushAllBookingsToGoogle(this)" class="px-3.5 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-up"></i> Push Bookings
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                    <thead>
-                                        <tr class="bg-purple-50/70 border-b border-purple-100 text-[11px] font-extrabold uppercase tracking-wider text-purple-950">
-                                            <th class="py-3.5 px-4">Booking ID</th>
-                                            <th class="py-3.5 px-4">Customer Name</th>
-                                            <th class="py-3.5 px-4">Phone</th>
-                                            <th class="py-3.5 px-4">Property ID &amp; Name</th>
-                                            <th class="py-3.5 px-4">Preferred Date</th>
-                                            <th class="py-3.5 px-4">Notes</th>
-                                            <th class="py-3.5 px-4">Status / Color</th>
-                                            <th class="py-3.5 px-4 text-right">Accept / Reject / Edit / Delete</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="db-tbody-bookings" class="divide-y divide-slate-100"></tbody>
-                                </table>
-                            </div>
-                        </section>
-
-                        <section class="bg-white rounded-3xl border-2 border-indigo-200 overflow-hidden shadow-sm">
-                            <div class="p-5 sm:p-6 bg-gradient-to-r from-indigo-950 via-indigo-900 to-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center text-2xl shrink-0">
-                                        <i class="ph-fill ph-house-line"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">Database 1 • Sheet Tab: OWNER</span>
-                                        <h4 class="font-extrabold text-lg sm:text-xl">Rentals Database (<span id="db-count-rentals">0</span> Records)</h4>
-                                        <p class="text-xs text-indigo-200/90">White = Available (Public) • Green = Booked/Accepted (Hidden) • Red = Sold Out (Hidden)</p>
-                                    </div>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <input type="search" id="db-search-rentals" oninput="renderOwnerDatabaseExplorer()" placeholder="Search rentals (ID, name, address)..." class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-indigo-200/70 text-xs font-medium focus:outline-none focus:border-indigo-300">
-                                    <button type="button" onclick="pullSingleCategoryFromGoogle('Rentals', this)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-down"></i> Pull Rentals
-                                    </button>
-                                    <button type="button" onclick="pushSingleCategoryToGoogle('Rentals', this)" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-up"></i> Push Rentals
-                                    </button>
-                                    <button type="button" onclick="openPostPage('Rentals')" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
-                                        + New Rental
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                    <thead>
-                                        <tr class="bg-indigo-50/70 border-b border-indigo-100 text-[11px] font-extrabold uppercase tracking-wider text-indigo-950">
-                                            <th class="py-3.5 px-4">S.N.</th>
-                                            <th class="py-3.5 px-4">ID</th>
-                                            <th class="py-3.5 px-4">Name</th>
-                                            <th class="py-3.5 px-4">Price</th>
-                                            <th class="py-3.5 px-4">Property Type</th>
-                                            <th class="py-3.5 px-4">Address</th>
-                                            <th class="py-3.5 px-4">Utilities</th>
-                                            <th class="py-3.5 px-4">Parking Space</th>
-                                            <th class="py-3.5 px-4">Row Color</th>
-                                            <th class="py-3.5 px-4 text-right">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="db-tbody-rentals" class="divide-y divide-slate-100"></tbody>
-                                </table>
-                            </div>
-                        </section>
-
-                        <section class="bg-white rounded-3xl border-2 border-emerald-200 overflow-hidden shadow-sm">
-                            <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-2xl shrink-0">
-                                        <i class="ph-fill ph-briefcase"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Database 2 • Sheet Tab: JOBS WORKINGS</span>
-                                        <h4 class="font-extrabold text-lg sm:text-xl">Jobs Database (<span id="db-count-jobs">0</span> Records)</h4>
-                                        <p class="text-xs text-emerald-200/90">White = Open (Public) • Green = Filled/Accepted (Hidden) • Red = Closed (Hidden)</p>
-                                    </div>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <input type="search" id="db-search-jobs" oninput="renderOwnerDatabaseExplorer()" placeholder="Search jobs (ID, title, company)..." class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-emerald-200/70 text-xs font-medium focus:outline-none focus:border-emerald-300">
-                                    <button type="button" onclick="pullSingleCategoryFromGoogle('Jobs', this)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-down"></i> Pull Jobs
-                                    </button>
-                                    <button type="button" onclick="pushSingleCategoryToGoogle('Jobs', this)" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-up"></i> Push Jobs
-                                    </button>
-                                    <button type="button" onclick="openPostPage('Jobs')" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-                                        + New Job
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                    <thead>
-                                        <tr class="bg-emerald-50/70 border-b border-emerald-100 text-[11px] font-extrabold uppercase tracking-wider text-emerald-950">
-                                            <th class="py-3.5 px-4">S.N.</th>
-                                            <th class="py-3.5 px-4">ID</th>
-                                            <th class="py-3.5 px-4">Salary</th>
-                                            <th class="py-3.5 px-4">Shift Type</th>
-                                            <th class="py-3.5 px-4">Job Title</th>
-                                            <th class="py-3.5 px-4">Address</th>
-                                            <th class="py-3.5 px-4">Requirements</th>
-                                            <th class="py-3.5 px-4">Company</th>
-                                            <th class="py-3.5 px-4">Row Color</th>
-                                            <th class="py-3.5 px-4 text-right">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="db-tbody-jobs" class="divide-y divide-slate-100"></tbody>
-                                </table>
-                            </div>
-                        </section>
-
-                        <section class="bg-white rounded-3xl border-2 border-amber-200 overflow-hidden shadow-sm">
-                            <div class="p-5 sm:p-6 bg-gradient-to-r from-amber-950 via-orange-950 to-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-2xl shrink-0">
-                                        <i class="ph-fill ph-wrench"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Database 3 • Sheet Tab: SERVICES WORKINGS</span>
-                                        <h4 class="font-extrabold text-lg sm:text-xl">Home Services Database (<span id="db-count-services">0</span> Records)</h4>
-                                        <p class="text-xs text-amber-200/90">White = Available (Public) • Green = Booked/Accepted (Hidden) • Red = Offline (Hidden)</p>
-                                    </div>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <input type="search" id="db-search-services" oninput="renderOwnerDatabaseExplorer()" placeholder="Search services (ID, tech, skill)..." class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-amber-200/70 text-xs font-medium focus:outline-none focus:border-amber-300">
-                                    <button type="button" onclick="pullSingleCategoryFromGoogle('Services', this)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-down"></i> Pull Services
-                                    </button>
-                                    <button type="button" onclick="pushSingleCategoryToGoogle('Services', this)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition flex items-center gap-1">
-                                        <i class="ph-bold ph-cloud-arrow-up"></i> Push Services
-                                    </button>
-                                    <button type="button" onclick="openPostPage('Services')" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
-                                        + New Service
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                    <thead>
-                                        <tr class="bg-amber-50/70 border-b border-amber-100 text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
-                                            <th class="py-3.5 px-4">S.N.</th>
-                                            <th class="py-3.5 px-4">ID</th>
-                                            <th class="py-3.5 px-4">Rate</th>
-                                            <th class="py-3.5 px-4">Availability</th>
-                                            <th class="py-3.5 px-4">Service Type</th>
-                                            <th class="py-3.5 px-4">Address</th>
-                                            <th class="py-3.5 px-4">Skills</th>
-                                            <th class="py-3.5 px-4">Technician</th>
-                                            <th class="py-3.5 px-4">Row Color</th>
-                                            <th class="py-3.5 px-4 text-right">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="db-tbody-services" class="divide-y divide-slate-100"></tbody>
-                                </table>
-                            </div>
-                        </section>
                     </div>
                 </div>
             </div>
@@ -2301,96 +1784,8 @@
             Staff: 'STAFF_ACCOUNTS'
         };
 
-        const FALLBACK_DEMO_LISTINGS = [
-            {
-                id: 'D001',
-                sn: '1',
-                category: 'Rentals',
-                subtype: '2BHK Flat',
-                title: '2BHK Family Flat near Bhanu Chowk',
-                city: 'Dharan',
-                neighborhood: 'Dharan-2, Bhanu Chowk',
-                price: 15000,
-                priceUnit: '/ month',
-                utilities: '24hr Water, Separate Meter',
-                parking: 'BIKE & CAR',
-                videoUrl: 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN',
-                photoUrl: 'https://placehold.co/1200x700/1e293b/ffffff?text=D001+2BHK+Dharan+2',
-                photos: [
-                    'https://placehold.co/1200x700/1e293b/ffffff?text=D001+Photo+1',
-                    'https://placehold.co/1200x700/312e81/ffffff?text=D001+Photo+2'
-                ],
-                rowColor: 'white',
-                verified: true,
-                description: 'Spacious 2BHK flat in Dharan-2 with separate meter, 24hr water supply, and parking space.'
-            },
-            {
-                id: 'D002',
-                sn: '2',
-                category: 'Rentals',
-                subtype: '1BHK Flat',
-                title: '1BHK Flat near Traffic Chowk',
-                city: 'Biratnagar',
-                neighborhood: 'Biratnagar-9, Traffic Chowk',
-                price: 12000,
-                priceUnit: '/ month',
-                utilities: 'Water + Inverter Backup',
-                parking: 'BIKE',
-                videoUrl: 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN',
-                photoUrl: 'https://placehold.co/1200x700/0f172a/ffffff?text=D002+1BHK+Biratnagar',
-                photos: [],
-                rowColor: 'white',
-                verified: true,
-                description: 'Bright 1BHK flat near Traffic Chowk, Biratnagar with easy highway access.'
-            },
-            {
-                id: 'J001',
-                sn: '1',
-                category: 'Jobs',
-                subtype: 'Full-Time Job',
-                title: 'Accountant & Office Coordinator',
-                city: 'Dharan',
-                neighborhood: 'Bhanu Chowk, Dharan',
-                price: 22000,
-                priceUnit: '/ month',
-                requirements: 'BBS / Tally Prime knowledge',
-                company: 'Koshi Trade & Supply',
-                videoUrl: 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN',
-                photoUrl: '',
-                photos: [],
-                rowColor: 'white',
-                verified: true,
-                description: 'Full-time accounting and billing role in Dharan with monthly salary and incentives.'
-            },
-            {
-                id: 'S001',
-                sn: '1',
-                category: 'Services',
-                subtype: 'Plumbing & Sanitary',
-                title: 'Emergency Plumber & Motor Repair',
-                city: 'Dharan',
-                neighborhood: 'Bhanu Chowk, Dharan',
-                price: 500,
-                priceUnit: 'inspection',
-                skills: 'Pipe fitting, water pump, bathroom sanitary',
-                technician: 'Binod Limbu',
-                videoUrl: 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN',
-                photoUrl: '',
-                photos: [],
-                rowColor: 'white',
-                verified: true,
-                description: 'Same-day plumbing, overhead tank, and water pump repair across Dharan.'
-            }
-        ];
-
-        const DEFAULT_EMPLOYEES = [
-            { code: '001', role: 'Owner', name: 'Owner / Director', email: 'owner@homelink.com.np', designation: 'Managing Director', hub: 'All', phone: '9852055101', password: 'owner2025', status: 'Active' },
-            { code: '021', role: 'Employee', name: 'Pratima Rai', email: 'pratima.021@homelink.com.np', designation: 'Dharan Coordinator', hub: 'Dharan', phone: '9852055102', password: 'staff2025', status: 'Active' },
-            { code: '022', role: 'Employee', name: 'Rakesh Pokharel', email: 'rakesh.022@homelink.com.np', designation: 'Biratnagar Coordinator', hub: 'Biratnagar', phone: '9802744303', password: 'staff2025', status: 'Active' }
-        ];
-
-        let listings = [...FALLBACK_DEMO_LISTINGS];
-        let employees = [...DEFAULT_EMPLOYEES];
+        let listings = [];
+        let employees = [];
         let customers = [];
         let queries = [];
         let pendingSubmissions = [];
@@ -2403,35 +1798,14 @@
         let currentJobSubtype = 'All';
         let currentServiceSubtype = 'All';
         let activeDetailListingId = null;
+        let activeStaffTab = 'rental-queries';
         let activeLightboxPhotos = [];
         let activeLightboxIndex = 0;
         let lightboxTouchStartX = 0;
-        let activeStaffTab = 'rental-queries';
-        const activeDbLocks = new Set();
-        let lastDriveDiagnostics = { folders: [], keys: [], map: {}, error: null, hasNewScript: false };
+        let lastDriveDiagnostics = { folders: [], keys: [], error: null };
 
-        function isAuthenticatedUser() {
-            return Boolean(activeUser && activeUser.role && activeUser.role !== 'guest');
-        }
-
-        function isStaffOrOwner() {
-            return Boolean(activeUser && (activeUser.role === 'admin' || activeUser.role === 'employee'));
-        }
-
-        function isPubliclyAvailableListing(item) {
-            if (!item) return false;
-            if (item.isAvailable === false) return false;
-            const color = String(item.rowColor || 'white').trim().toLowerCase();
-            if (color && color !== 'white') return false;
-            const hasAcceptedBooking = queries.some(q =>
-                String(q.status || '').trim().toLowerCase() === 'accepted' &&
-                String(q.listingId || '').trim().toUpperCase() === String(item.id || '').trim().toUpperCase()
-            );
-            return !hasAcceptedBooking;
-        }
-
-        function escapeHtml(val) {
-            return String(val ?? '')
+        function escapeHtml(str) {
+            return String(str ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -2439,58 +1813,64 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function getNepalTimestampString() {
-            try {
-                const now = new Date();
-                const parts = new Intl.DateTimeFormat('en-CA', {
-                    timeZone: 'Asia/Kathmandu',
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: true
-                }).formatToParts(now);
-                const getP = (t) => (parts.find(p => p.type === t) || {}).value || '';
-                return `${getP('year')}-${getP('month')}-${getP('day')} ${getP('hour')}:${getP('minute')}:${getP('second')} ${getP('dayPeriod')} NPT`.trim();
-            } catch (e) {
-                return new Date().toISOString();
-            }
+        function normalizePhoneDigits(phone) {
+            return String(phone || '').replace(/[^0-9]/g, '').slice(-10);
         }
 
         function getNepalTodayDateInputValue() {
             try {
-                return new Intl.DateTimeFormat('en-CA', {
-                    timeZone: 'Asia/Kathmandu',
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit'
-                }).format(new Date());
+                return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kathmandu' });
             } catch (e) {
                 return new Date().toISOString().slice(0, 10);
             }
         }
 
+        function getNepalTimestampString() {
+            try {
+                return new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kathmandu' });
+            } catch (e) {
+                return new Date().toISOString();
+            }
+        }
+
+        function inferCityFromAddress(addr) {
+            const lower = String(addr || '').toLowerCase();
+            if (lower.includes('biratnagar') || lower.includes('brt') || lower.includes('morang') || lower.includes('traffic chowk') || lower.includes('kanchanbari')) {
+                return 'Biratnagar';
+            }
+            return 'Dharan';
+        }
+
+        function normalizeDriveImageUrl(url, width = 1200) {
+            const raw = String(url || '').trim();
+            if (!raw) return '';
+            if (raw.startsWith('data:image/')) return raw;
+            const idMatch = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idMatch && idMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w${width}`;
+            }
+            return raw;
+        }
+
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
-            const palette = {
-                success: 'bg-emerald-950 text-emerald-100 border-emerald-500/60',
-                warning: 'bg-amber-950 text-amber-100 border-amber-500/60',
-                error: 'bg-rose-950 text-rose-100 border-rose-500/60',
+            const colors = {
+                success: 'bg-emerald-950 text-emerald-100 border-emerald-700',
+                error: 'bg-rose-950 text-rose-100 border-rose-700',
+                warning: 'bg-amber-950 text-amber-100 border-amber-700',
                 info: 'bg-slate-900 text-white border-slate-700'
             };
-            const el = document.createElement('div');
-            el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all ${palette[type] || palette.info}`;
-            el.innerHTML = `<span>${escapeHtml(message)}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100"><i class="ph-bold ph-x"></i></button>`;
-            container.appendChild(el);
-            setTimeout(() => el.remove(), 4200);
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold transition-all ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 250);
+            }, 3400);
         }
 
-        // ==========================================
-        // LOCAL STATE PERSISTENCE & CORE HELPERS
-        // ==========================================
         function saveLocalState() {
             try {
                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
@@ -2511,8 +1891,8 @@
                 const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed.listings) && parsed.listings.length) listings = parsed.listings;
-                if (Array.isArray(parsed.employees) && parsed.employees.length) employees = parsed.employees;
+                if (Array.isArray(parsed.listings)) listings = parsed.listings;
+                if (Array.isArray(parsed.employees)) employees = parsed.employees;
                 if (Array.isArray(parsed.customers)) customers = parsed.customers;
                 if (Array.isArray(parsed.queries)) queries = parsed.queries;
                 if (Array.isArray(parsed.pendingSubmissions)) pendingSubmissions = parsed.pendingSubmissions;
@@ -2522,119 +1902,259 @@
             } catch (e) {}
         }
 
+        function isAuthenticatedUser() {
+            return Boolean(activeUser && activeUser.role);
+        }
+
+        function isStaffOrOwner() {
+            return Boolean(activeUser && (activeUser.role === 'employee' || activeUser.role === 'admin'));
+        }
+
+        function isPubliclyAvailableListing(item) {
+            if (!item) return false;
+            const c = String(item.rowColor || 'white').trim().toLowerCase();
+            return c !== 'green' && c !== 'red';
+        }
+
         function updateAuthUI() {
             const container = document.getElementById('nav-auth-container');
-            const headerSelect = document.getElementById('header-role-select');
-            const mobileSelect = document.getElementById('mobile-role-select');
             const syncBadge = document.getElementById('cloud-sync-badge');
             const footerSyncBtn = document.getElementById('footer-sync-sheet-btn');
-
-            const roleVal = !activeUser ? 'guest' : activeUser.role === 'admin' ? 'admin' : activeUser.role === 'employee' ? 'employee' : 'customer';
-            if (headerSelect) headerSelect.value = roleVal;
-            if (mobileSelect) mobileSelect.value = roleVal;
 
             const showStaffControls = isStaffOrOwner();
             if (syncBadge) {
                 syncBadge.classList.toggle('hidden', !showStaffControls);
                 syncBadge.classList.toggle('inline-flex', showStaffControls);
             }
-            if (footerSyncBtn) {
-                footerSyncBtn.classList.toggle('hidden', !showStaffControls);
-            }
+            if (footerSyncBtn) footerSyncBtn.classList.toggle('hidden', !showStaffControls);
 
-            document.querySelectorAll('.lock-badge').forEach(b => {
-                b.classList.toggle('hidden', isAuthenticatedUser());
+            document.querySelectorAll('.lock-badge').forEach(el => {
+                if (isAuthenticatedUser()) {
+                    el.innerHTML = `<i class="ph-fill ph-lock-key-open text-emerald-600"></i> Unlocked`;
+                    el.className = 'lock-badge text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 flex items-center gap-1';
+                } else {
+                    el.innerHTML = `<i class="ph-fill ph-lock-key"></i> Login Required`;
+                    el.className = 'lock-badge text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600 flex items-center gap-1';
+                }
             });
 
             if (!container) return;
             if (!isAuthenticatedUser()) {
                 container.innerHTML = `
-                    <button type="button" onclick="navigateTo('page-login')" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
-                        <i class="ph-bold ph-sign-in text-base"></i>
-                        <span>Sign In</span>
+                    <button type="button" onclick="navigateTo('page-login')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                        Sign In
                     </button>
                 `;
-                return;
-            }
-
-            const roleTag = activeUser.role === 'admin'
-                ? 'Owner'
-                : activeUser.role === 'employee'
-                ? `ID ${escapeHtml(activeUser.code || 'Staff')}`
-                : 'Member';
-
-            container.innerHTML = `
-                <div class="flex items-center gap-1.5">
-                    ${isStaffOrOwner() ? `
-                        <button type="button" onclick="openStaffPortal()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold transition flex items-center gap-1">
-                            <i class="ph-fill ph-shield-check"></i>
-                            <span class="hidden sm:inline">Dashboard</span>
-                        </button>
-                    ` : ''}
-                    <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs font-extrabold">
-                        <span>${escapeHtml(activeUser.name || 'User')}</span>
-                        <span class="px-1.5 py-0.5 rounded-md bg-brand-600 text-white text-[10px]">${roleTag}</span>
-                    </div>
-                    <button type="button" onclick="logoutUser()" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Sign Out">
-                        <i class="ph-bold ph-sign-out text-lg"></i>
+            } else {
+                const dashBtn = showStaffControls
+                    ? `<button type="button" onclick="openStaffPortal()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold transition">Dashboard</button>`
+                    : '';
+                container.innerHTML = `
+                    ${dashBtn}
+                    <span class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 text-brand-700 text-xs font-extrabold">
+                        ${escapeHtml(activeUser.name || 'User')}
+                    </span>
+                    <button type="button" onclick="logoutUser()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs font-extrabold transition">
+                        Logout
                     </button>
-                </div>
-            `;
+                `;
+            }
         }
 
-        // ==========================================
-        // NAVIGATION, CITY FILTER & PROTECTED ROUTES
-        // ==========================================
         function navigateTo(pageId) {
             document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
             const target = document.getElementById(pageId);
             if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-page-btn').forEach(btn => {
-                const isActive = btn.id === 'nav-link-' + pageId;
-                btn.classList.toggle('bg-white', isActive);
-                btn.classList.toggle('text-brand-600', isActive);
-                btn.classList.toggle('shadow-xs', isActive);
-            });
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAllViews();
         }
 
-        function openProtectedServicePage(pageId) {
-            if (!isAuthenticatedUser()) {
-                navigateTo('page-login');
-                showToast('Please sign in or create a free customer account to view available listings.', 'warning');
-                return;
+        function toggleMobileDrawer(forceState) {
+            const drawer = document.getElementById('mobile-drawer');
+            if (!drawer) return;
+            if (typeof forceState === 'boolean') {
+                drawer.classList.toggle('hidden', !forceState);
+            } else {
+                drawer.classList.toggle('hidden');
             }
-            navigateTo(pageId);
-            renderAllViews();
         }
 
         function jumpToHomeSection(sectionId) {
             navigateTo('page-home');
             setTimeout(() => {
                 document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-            }, 80);
-        }
-
-        function toggleMobileDrawer(forceState) {
-            const drawer = document.getElementById('mobile-drawer');
-            if (!drawer) return;
-            const show = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
-            drawer.classList.toggle('hidden', !show);
+            }, 60);
         }
 
         function setGlobalCity(city) {
             currentCityFilter = city;
+            saveLocalState();
             ['All', 'Dharan', 'Biratnagar'].forEach(c => {
-                document.querySelectorAll('.city-sync-btn-' + c).forEach(btn => {
+                document.querySelectorAll(`.city-sync-btn-${c}`).forEach(btn => {
                     const active = c === city;
                     btn.classList.toggle('bg-white', active);
                     btn.classList.toggle('text-slate-900', active);
                     btn.classList.toggle('shadow-sm', active);
                 });
             });
-            saveLocalState();
             renderAllViews();
+        }
+
+        function openProtectedServicePage(pageId) {
+            if (!isAuthenticatedUser()) {
+                navigateTo('page-login');
+                showToast('Please sign in or create an account to access listings.', 'warning');
+                return;
+            }
+            navigateTo(pageId);
+        }
+
+        function switchLoginRoleTab(tab) {
+            const isCust = tab === 'customer';
+            document.querySelectorAll('#login-box-customer').forEach(el => el.classList.toggle('hidden', !isCust));
+            document.querySelectorAll('#login-box-staff').forEach(el => el.classList.toggle('hidden', isCust));
+            document.querySelectorAll('#login-tab-customer').forEach(btn => {
+                btn.classList.toggle('bg-white', isCust);
+                btn.classList.toggle('text-brand-600', isCust);
+                btn.classList.toggle('shadow-sm', isCust);
+            });
+            document.querySelectorAll('#login-tab-staff').forEach(btn => {
+                btn.classList.toggle('bg-white', !isCust);
+                btn.classList.toggle('text-brand-600', !isCust);
+                btn.classList.toggle('shadow-sm', !isCust);
+            });
+        }
+
+        function switchCustomerAuthMode(mode) {
+            const isSignup = mode === 'signup';
+            document.querySelectorAll('#cust-signup-form').forEach(el => el.classList.toggle('hidden', !isSignup));
+            document.querySelectorAll('#cust-signin-form').forEach(el => el.classList.toggle('hidden', isSignup));
+            document.querySelectorAll('#cust-mode-signup-btn').forEach(btn => {
+                btn.classList.toggle('bg-white', isSignup);
+                btn.classList.toggle('text-brand-600', isSignup);
+            });
+            document.querySelectorAll('#cust-mode-signin-btn').forEach(btn => {
+                btn.classList.toggle('bg-white', !isSignup);
+                btn.classList.toggle('text-brand-600', !isSignup);
+            });
+        }
+
+        async function handleCustomerDirectAuthSubmit(event, mode) {
+            event.preventDefault();
+            const form = event.target;
+            if (mode === 'signup') {
+                const name = form.querySelector('#cust-inp-name')?.value.trim() || '';
+                const phone = normalizePhoneDigits(form.querySelector('#cust-inp-phone')?.value || '');
+                const email = form.querySelector('#cust-inp-email')?.value.trim() || '';
+                const city = form.querySelector('#cust-inp-city')?.value || 'Dharan';
+                const password = form.querySelector('#cust-inp-password')?.value || '';
+
+                if (phone.length !== 10) {
+                    showToast('Please enter a valid 10-digit phone number starting with 97 or 98.', 'error');
+                    return;
+                }
+                const nextNum = customers.length + 1;
+                const customerId = 'C' + String(nextNum).padStart(3, '0');
+                const regAt = getNepalTimestampString();
+
+                const custRecord = {
+                    customerId,
+                    name,
+                    phone,
+                    email,
+                    password,
+                    city,
+                    registeredAt: regAt
+                };
+                customers = [custRecord, ...customers.filter(c => normalizePhoneDigits(c.phone) !== phone)];
+                activeUser = { role: 'customer', customerId, name, phone, email, city };
+                saveLocalState();
+                updateAuthUI();
+                navigateTo('page-home');
+                showToast(`Welcome ${name}! Account ${customerId} created.`, 'success');
+
+                postRowsToGoogleSheet(SHEET_TABS.Customers, [{
+                    'CUSTOMER ID': customerId,
+                    'FULL NAME': name,
+                    'PHONE': phone,
+                    'EMAIL': email,
+                    'PASSWORD': password,
+                    'CITY': city,
+                    'AUTH_PROVIDER': 'DIRECT',
+                    'REGISTERED AT': regAt
+                }]);
+                return;
+            }
+
+            const identifier = (form.querySelector('#cust-signin-identifier')?.value || '').trim();
+            const password = form.querySelector('#cust-signin-password')?.value || '';
+            const normPhone = normalizePhoneDigits(identifier);
+
+            if (customers.length === 0) {
+                await pullCustomersFromGoogle();
+            }
+
+            const found = customers.find(c => {
+                const cPhone = normalizePhoneDigits(c.phone);
+                const cEmail = String(c.email || '').trim().toLowerCase();
+                const idMatch = (normPhone && cPhone === normPhone) || (identifier.includes('@') && cEmail === identifier.toLowerCase());
+                return idMatch && String(c.password || '') === password;
+            });
+
+            if (!found) {
+                showToast('Invalid phone/email or password. Please check and try again.', 'error');
+                return;
+            }
+
+            activeUser = {
+                role: 'customer',
+                customerId: found.customerId || 'C001',
+                name: found.name,
+                phone: found.phone,
+                email: found.email,
+                city: found.city || 'Dharan'
+            };
+            saveLocalState();
+            updateAuthUI();
+            navigateTo('page-home');
+            showToast(`Signed in as ${found.name}!`, 'success');
+        }
+
+        async function handleUnifiedStaffAndOwnerLogin(event) {
+            event.preventDefault();
+            const form = event.target;
+            const email = (form.querySelector('#staff-unified-email')?.value || '').trim().toLowerCase();
+            const password = form.querySelector('#staff-unified-password')?.value || '';
+
+            if (employees.length === 0) {
+                await pullStaffAccountsFromGoogle();
+            }
+
+            const matched = employees.find(emp =>
+                String(emp.email || '').trim().toLowerCase() === email &&
+                String(emp.password || '') === password
+            );
+
+            if (!matched) {
+                showToast('Invalid company Gmail or password.', 'error');
+                return;
+            }
+
+            const roleNorm = String(matched.role || '').toLowerCase().includes('owner') || String(matched.role || '').toLowerCase().includes('admin')
+                ? 'admin'
+                : 'employee';
+
+            activeUser = {
+                role: roleNorm,
+                code: matched.code,
+                name: matched.name,
+                email: matched.email,
+                hub: matched.hub || 'All'
+            };
+            saveLocalState();
+            updateAuthUI();
+            openStaffPortal();
+            showToast(`Welcome ${matched.name} (${roleNorm.toUpperCase()})!`, 'success');
         }
 
         function renderLockedBannerHtml(title, subtitle) {
@@ -2649,615 +2169,329 @@
                         <button type="button" onclick="navigateTo('page-login')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-md transition">
                             Sign In / Create Account
                         </button>
-                        <button type="button" onclick="quickRoleLogin('customer')" class="px-5 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-brand-700 font-extrabold text-sm transition">
-                            1-Click Customer Demo
-                        </button>
                     </div>
                 </div>
             `;
         }
 
-        // ==========================================
-        // IMAGE CDN OPTIMIZATION & PRELOADING
-        // ==========================================
-        function normalizeDriveImageUrl(rawUrl, widthPx = 1200) {
-            const val = String(rawUrl || '').trim();
-            if (!val) return '';
-            if (val.startsWith('data:image/')) return val;
-            const lhMatch = val.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
-            if (lhMatch && lhMatch[1]) {
-                return `https://lh3.googleusercontent.com/d/${lhMatch[1]}=w${widthPx}`;
-            }
-            const driveMatch = val.match(/\/d\/([a-zA-Z0-9_-]+)/) || val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if (driveMatch && driveMatch[1]) {
-                return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w${widthPx}`;
-            }
-            return val;
-        }
-
-        function normalizeDrivePhotoUrl(rawUrl, widthPx = 1200) {
-            return normalizeDriveImageUrl(rawUrl, widthPx);
-        }
-
-        function getFastCardThumbnailUrl(rawUrl) {
-            return normalizeDriveImageUrl(rawUrl, 480);
-        }
-
-        const preloadedListingIds = new Set();
-        function preloadFullListingPhotos(listingId) {
-            if (!listingId || preloadedListingIds.has(listingId)) return;
-            const item = listings.find(l => l.id === listingId);
-            if (!item) return;
-            preloadedListingIds.add(listingId);
-            const urls = [item.photoUrl, ...(item.photos || [])].filter(Boolean);
-            urls.slice(0, 3).forEach(u => {
-                const img = new Image();
-                img.src = normalizeDriveImageUrl(u, 1200);
-            });
+        function createListingCardHtml(item) {
+            const isSaved = savedIds.includes(item.id);
+            const imgSrc = normalizeDriveImageUrl(item.photoUrl, 900) ||
+                `https://placehold.co/800x500/1e293b/ffffff?text=${encodeURIComponent(item.id + ' ' + item.subtype)}`;
+            return `
+                <article class="card-hover bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div onclick="openListingDetail('${escapeHtml(item.id)}')" class="relative h-52 bg-slate-900 cursor-pointer overflow-hidden group">
+                            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e293b/ffffff?text=HomeLink+Listing';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-xs font-mono font-extrabold">${escapeHtml(item.id)}</span>
+                            <button type="button" onclick="event.stopPropagation(); toggleSavedListing('${escapeHtml(item.id)}')" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-sm">
+                                <i class="${isSaved ? 'ph-fill text-rose-500' : 'ph-bold'} ph-bookmark-simple text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-brand-600 uppercase mb-1">
+                                <span>${escapeHtml(item.subtype)}</span>
+                                <span class="text-slate-500">${escapeHtml(item.city)}</span>
+                            </div>
+                            <h3 onclick="openListingDetail('${escapeHtml(item.id)}')" class="text-lg font-extrabold text-slate-900 hover:text-brand-600 cursor-pointer line-clamp-1">${escapeHtml(item.title)}</h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">${escapeHtml(item.neighborhood)}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-extrabold text-slate-900">Rs. ${Number(item.price || 0).toLocaleString()}</span>
+                            <span class="text-xs text-slate-500 font-semibold">${escapeHtml(item.priceUnit || '')}</span>
+                        </div>
+                        <button type="button" onclick="openListingDetail('${escapeHtml(item.id)}')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold transition">
+                            View &amp; Book
+                        </button>
+                    </div>
+                </article>
+            `;
         }
 
         // ==========================================
-        // GOOGLE SHEETS 2-WAY SYNC BRIDGE
+        // GOOGLE SHEETS & DRIVE SYNC HELPERS
         // ==========================================
-        async function fetchSheetViaJsonpOrFetch(paramsObj = {}) {
+        async function fetchSheetRowsFromGoogle(sheetName, extraParams = {}) {
             const url = new URL(DEFAULT_OWNER_SHEET_URL);
-            Object.entries(paramsObj).forEach(([k, v]) => {
+            url.searchParams.set('sheet', sheetName);
+            Object.entries(extraParams).forEach(([k, v]) => {
                 if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v));
             });
-            const savedFolderId = localStorage.getItem(PHOTO_FOLDER_STORAGE_KEY);
-            if (savedFolderId && !url.searchParams.has('photoFolderId')) {
-                url.searchParams.set('photoFolderId', savedFolderId);
-            }
-            try {
-                const res = await fetch(url.toString(), { method: 'GET', cache: 'no-store' });
-                if (res.ok) return await res.json();
-            } catch (e) {}
-
-            return new Promise((resolve) => {
-                const cbName = 'hlJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-                url.searchParams.set('callback', cbName);
-                const script = document.createElement('script');
-                const timer = setTimeout(() => {
-                    delete window[cbName];
-                    script.remove();
-                    resolve({ ok: false, error: 'JSONP timeout' });
-                }, 12000);
-                window[cbName] = (data) => {
-                    clearTimeout(timer);
-                    delete window[cbName];
-                    script.remove();
-                    resolve(data);
-                };
-                script.src = url.toString();
-                script.onerror = () => {
-                    clearTimeout(timer);
-                    delete window[cbName];
-                    script.remove();
-                    resolve({ ok: false, error: 'Script load error' });
-                };
-                document.body.appendChild(script);
-            });
+            const resp = await fetch(url.toString(), { method: 'GET' });
+            return await resp.json();
         }
 
         async function postRowsToGoogleSheet(sheetName, rows, action = 'upsert') {
             try {
-                const res = await fetch(DEFAULT_OWNER_SHEET_URL, {
+                const resp = await fetch(DEFAULT_OWNER_SHEET_URL, {
                     method: 'POST',
-                    redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ sheetName, action, rows })
                 });
-                const text = await res.text();
-                try {
-                    return JSON.parse(text);
-                } catch (parseErr) {
-                    return { ok: res.ok };
-                }
+                return await resp.json();
             } catch (err) {
-                try {
-                    await fetch(DEFAULT_OWNER_SHEET_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        keepalive: true,
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ sheetName, action, rows })
-                    });
-                    return { ok: true, opaque: true };
-                } catch (fallbackErr) {
-                    return { ok: false, error: String(fallbackErr) };
-                }
+                return { ok: false, error: String(err) };
             }
         }
 
-        async function pullCustomersFromGoogle() {
-            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.Customers });
-            if (res && res.ok && Array.isArray(res.rows)) {
-                const sheetCustomers = res.rows.map(r => {
-                    const n = {};
-                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                    return {
-                        customerId: String(n['CUSTOMER ID'] || '').trim().toUpperCase(),
-                        name: String(n['FULL NAME'] || '').trim(),
-                        phone: normalizePhoneDigits(n['PHONE'] || ''),
-                        email: String(n['EMAIL'] || '').trim(),
-                        password: String(n['PASSWORD'] || '').trim(),
-                        city: String(n['CITY'] || 'Dharan').trim(),
-                        authProvider: String(n['AUTH_PROVIDER'] || 'Direct').trim(),
-                        registeredAt: String(n['REGISTERED AT'] || '').trim()
-                    };
-                }).filter(c => c.phone || c.email);
+        function mapSheetRowToListing(category, row, idx, drivePhotoMap = {}) {
+            const id = String(row['ID'] || '').trim().toUpperCase() || `${category[0]}${String(idx + 1).padStart(3, '0')}`;
+            const rowColor = String(row['_ROW_COLOR'] || 'white').trim().toLowerCase();
+            const drivePhotos = Array.isArray(row['_PHOTOS']) && row['_PHOTOS'].length
+                ? row['_PHOTOS']
+                : (drivePhotoMap[id] || []);
 
-                const merged = [...sheetCustomers];
-                customers.forEach(localC => {
-                    const exists = merged.some(sc =>
-                        (localC.phone && normalizePhoneDigits(sc.phone) === normalizePhoneDigits(localC.phone)) ||
-                        (localC.email && sc.email && sc.email.toLowerCase() === localC.email.toLowerCase())
-                    );
-                    if (!exists) merged.push(localC);
-                });
-                customers = merged;
-                saveLocalState();
+            if (category === 'Rentals') {
+                const addr = String(row['ADDRESS'] || 'Dharan').trim();
+                const rawPhoto = String(row['PHOTO'] || '').trim();
+                const allPhotos = [...drivePhotos, ...(rawPhoto ? [rawPhoto] : [])].map(u => normalizeDriveImageUrl(u, 1200));
+                return {
+                    id,
+                    sn: String(row['S.N.'] || idx + 1),
+                    category: 'Rentals',
+                    subtype: String(row['PROPERTY TYPE'] || 'Flat').trim(),
+                    title: String(row['NAME'] || `${row['PROPERTY TYPE'] || 'Property'} — ${addr}`).trim(),
+                    city: inferCityFromAddress(addr),
+                    neighborhood: addr,
+                    price: parseFloat(String(row['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                    priceUnit: '/ month',
+                    utilities: String(row['UTILITIES'] || '').trim(),
+                    parking: String(row['PARKING SPACE'] || '').trim(),
+                    videoUrl: String(row['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork').trim(),
+                    photoUrl: allPhotos[0] || '',
+                    photos: allPhotos,
+                    rowColor,
+                    verified: true,
+                    description: `${row['PROPERTY TYPE'] || 'Rental'} located at ${addr}. Utilities: ${row['UTILITIES'] || 'Standard'}. Parking: ${row['PARKING SPACE'] || 'Available'}.`
+                };
             }
-        }
 
-        async function pullAllSheetsFromGoogle(notify = false, btnEl = null) {
-            if (btnEl) btnEl.disabled = true;
-            await pullSingleCategoryFromGoogle('Rentals');
-            Promise.all([
-                pullSingleCategoryFromGoogle('Jobs'),
-                pullSingleCategoryFromGoogle('Services'),
-                pullPendingListingsFromGoogle(false),
-                pullBookingsFromGoogle(false),
-                pullCustomersFromGoogle(),
-                pullStaffAccountsFromGoogle()
-            ]).finally(() => {
-                if (btnEl) btnEl.disabled = false;
-                const statusEl = document.getElementById('gsheet-owner-status-line');
-                if (statusEl) statusEl.textContent = `Status: Synced at ${getNepalTimestampString()}`;
-                if (notify) showToast('All Google Sheets synced successfully!', 'success');
-            });
-        }
-
-        function inferCityFromAddress(addr) {
-            const lower = String(addr || '').toLowerCase();
-            if (lower.includes('biratnagar') || lower.includes('brt') || lower.includes('traffic chowk') || lower.includes('kanchanbari')) {
-                return 'Biratnagar';
+            if (category === 'Jobs') {
+                const addr = String(row['ADDRESS'] || 'Dharan').trim();
+                return {
+                    id,
+                    sn: String(row['S.N.'] || idx + 1),
+                    category: 'Jobs',
+                    subtype: String(row['SHIFT TYPE'] || 'Full-Time Job').trim(),
+                    title: String(row['JOB TITLE'] || 'Local Staff Opening').trim(),
+                    city: inferCityFromAddress(addr),
+                    neighborhood: addr,
+                    price: parseFloat(String(row['SALARY'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                    priceUnit: '/ month',
+                    requirements: String(row['REQUIREMENTS'] || '').trim(),
+                    company: String(row['COMPANY'] || 'HomeLink Partner').trim(),
+                    videoUrl: String(row['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork').trim(),
+                    photoUrl: normalizeDriveImageUrl(row['PHOTO'] || '', 1200),
+                    photos: [],
+                    rowColor,
+                    verified: true,
+                    description: `${row['REQUIREMENTS'] || ''} (Company: ${row['COMPANY'] || 'Verified Employer'})`
+                };
             }
-            return 'Dharan';
+
+            const addr = String(row['ADDRESS'] || 'Dharan').trim();
+            return {
+                id,
+                sn: String(row['S.N.'] || idx + 1),
+                category: 'Services',
+                subtype: String(row['SERVICE TYPE'] || 'Home Service').trim(),
+                title: `${row['SERVICE TYPE'] || 'Technician'} — ${row['TECHNICIAN'] || 'Verified Pro'}`,
+                city: inferCityFromAddress(addr),
+                neighborhood: addr,
+                price: parseFloat(String(row['RATE'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                priceUnit: 'visit / rate',
+                availability: String(row['AVAILABILITY'] || 'Same-Day Service').trim(),
+                skills: String(row['SKILLS'] || '').trim(),
+                technician: String(row['TECHNICIAN'] || 'Verified Pro').trim(),
+                videoUrl: String(row['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork').trim(),
+                photoUrl: normalizeDriveImageUrl(row['PHOTO'] || '', 1200),
+                photos: [],
+                rowColor,
+                verified: true,
+                description: `${row['SKILLS'] || ''} • Availability: ${row['AVAILABILITY'] || 'Same-Day'}`
+            };
         }
 
         async function pullSingleCategoryFromGoogle(category, btnEl = null) {
             if (btnEl) btnEl.disabled = true;
-            const sheetName = SHEET_TABS[category] || 'OWNER';
-            const res = await fetchSheetViaJsonpOrFetch({
-                sheet: sheetName,
-                includeDrive: category === 'Rentals' ? '1' : '0'
-            });
-            if (btnEl) btnEl.disabled = false;
-            if (!res || !res.ok || !Array.isArray(res.rows)) return;
-
-            if (category === 'Rentals') {
-                lastDriveDiagnostics = {
-                    folders: res.drivePhotoFolders || [],
-                    keys: res.driveMatchedKeys || [],
-                    map: res.drivePhotoMap || {},
-                    error: res.driveError || null,
-                    hasNewScript: true
-                };
-                if (res.officialQrUrl) {
-                    window.__driveOfficialQrUrl = res.officialQrUrl;
-                    try { localStorage.setItem(OFFICIAL_QR_STORAGE_KEY, res.officialQrUrl); } catch (e) {}
-                }
-            }
-
-            const mapped = res.rows.map((r, idx) => {
-                const n = {};
-                Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                const id = String(n['ID'] || '').trim().toUpperCase() || `${category[0]}${String(idx + 1).padStart(3, '0')}`;
-                const drivePhotos = Array.isArray(r['_PHOTOS']) ? r['_PHOTOS'] : (lastDriveDiagnostics.map[id] || []);
-                const sheetPhoto = String(n['PHOTO'] || '').trim();
-                const allPhotos = [...new Set([...drivePhotos, ...(sheetPhoto ? [sheetPhoto] : [])])];
+            try {
+                const sheetName = SHEET_TABS[category] || 'OWNER';
+                const extra = category === 'Rentals'
+                    ? { includeDrive: '1', photoFolderId: localStorage.getItem(PHOTO_FOLDER_STORAGE_KEY) || '' }
+                    : {};
+                const res = await fetchSheetRowsFromGoogle(sheetName, extra);
+                if (!res || !res.ok) return;
 
                 if (category === 'Rentals') {
-                    const addr = String(n['ADDRESS'] || 'Dharan').trim();
-                    const pType = String(n['PROPERTY TYPE'] || 'Flat').trim();
-                    const title = String(n['NAME'] || `${pType} — ${addr}`).trim();
-                    return {
-                        id,
-                        sn: String(n['S.N.'] || idx + 1),
-                        category: 'Rentals',
-                        subtype: pType,
-                        title,
-                        city: inferCityFromAddress(addr),
-                        neighborhood: addr,
-                        price: parseFloat(String(n['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0,
-                        priceUnit: '/ month',
-                        utilities: String(n['UTILITIES'] || '').trim(),
-                        parking: String(n['PARKING SPACE'] || '').trim(),
-                        videoUrl: String(n['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
-                        photoUrl: allPhotos[0] || '',
-                        photos: allPhotos,
-                        rowColor: String(r['_ROW_COLOR'] || 'white').toLowerCase(),
-                        isAvailable: r['_IS_AVAILABLE'] !== false,
-                        verified: true,
-                        description: `${pType} at ${addr}. Utilities: ${n['UTILITIES'] || 'Standard'}. Parking: ${n['PARKING SPACE'] || 'Available'}.`
+                    lastDriveDiagnostics = {
+                        folders: res.drivePhotoFolders || [],
+                        keys: res.driveMatchedKeys || [],
+                        error: res.driveError || null
                     };
+                    if (res.officialQrUrl) {
+                        window.__driveOfficialQrUrl = res.officialQrUrl;
+                        localStorage.setItem(OFFICIAL_QR_STORAGE_KEY, res.officialQrUrl);
+                        const qrImg = document.getElementById('homelink-official-qr-img');
+                        if (qrImg && !qrImg.src) qrImg.src = res.officialQrUrl;
+                    }
                 }
-                if (category === 'Jobs') {
-                    const addr = String(n['ADDRESS'] || 'Dharan').trim();
-                    return {
-                        id,
-                        sn: String(n['S.N.'] || idx + 1),
-                        category: 'Jobs',
-                        subtype: String(n['SHIFT TYPE'] || 'Full-Time Job').trim(),
-                        title: String(n['JOB TITLE'] || 'Local Position').trim(),
-                        city: inferCityFromAddress(addr),
-                        neighborhood: addr,
-                        price: parseFloat(String(n['SALARY'] || '0').replace(/[^0-9.]/g, '')) || 0,
-                        priceUnit: '/ month',
-                        requirements: String(n['REQUIREMENTS'] || '').trim(),
-                        company: String(n['COMPANY'] || 'HomeLink Partner').trim(),
-                        videoUrl: String(n['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
-                        photoUrl: sheetPhoto,
-                        photos: sheetPhoto ? [sheetPhoto] : [],
-                        rowColor: String(r['_ROW_COLOR'] || 'white').toLowerCase(),
-                        isAvailable: r['_IS_AVAILABLE'] !== false,
-                        verified: true,
-                        description: String(n['REQUIREMENTS'] || 'Verified local job opening.').trim()
-                    };
-                }
-                const addr = String(n['ADDRESS'] || 'Dharan').trim();
-                return {
-                    id,
-                    sn: String(n['S.N.'] || idx + 1),
-                    category: 'Services',
-                    subtype: String(n['SERVICE TYPE'] || 'Plumbing & Sanitary').trim(),
-                    title: `${n['SERVICE TYPE'] || 'Home Service'} — ${n['TECHNICIAN'] || 'Verified Pro'}`,
-                    city: inferCityFromAddress(addr),
-                    neighborhood: addr,
-                    price: parseFloat(String(n['RATE'] || '0').replace(/[^0-9.]/g, '')) || 0,
-                    priceUnit: 'inspection',
-                    availability: String(n['AVAILABILITY'] || 'Same-Day Service').trim(),
-                    skills: String(n['SKILLS'] || '').trim(),
-                    technician: String(n['TECHNICIAN'] || 'Verified Technician').trim(),
-                    videoUrl: String(n['VIDEO LINK'] || 'https://www.tiktok.com/@homelinkservicesnetwork?_r=1&_t=ZS-9Bdjtkg1pwN').trim(),
-                    photoUrl: sheetPhoto,
-                    photos: sheetPhoto ? [sheetPhoto] : [],
-                    rowColor: String(r['_ROW_COLOR'] || 'white').toLowerCase(),
-                    isAvailable: r['_IS_AVAILABLE'] !== false,
-                    verified: true,
-                    description: String(n['SKILLS'] || 'Background-verified local technician.').trim()
-                };
-            });
 
-            if (mapped.length > 0) {
-                listings = [...listings.filter(l => l.category !== category), ...mapped];
+                const driveMap = res.drivePhotoMap || {};
+                const mapped = (res.rows || []).map((r, i) => mapSheetRowToListing(category, r, i, driveMap));
+                if (mapped.length > 0) {
+                    listings = [...listings.filter(l => l.category !== category), ...mapped];
+                } else {
+                    listings = listings.filter(l => l.category !== category);
+                }
                 saveLocalState();
                 renderAllViews();
+            } finally {
+                if (btnEl) btnEl.disabled = false;
             }
         }
 
         async function pullPendingListingsFromGoogle(notify = false, btnEl = null) {
             if (btnEl) btnEl.disabled = true;
-            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.PendingListings });
-            if (btnEl) btnEl.disabled = false;
-            if (res && res.ok && Array.isArray(res.rows)) {
-                pendingSubmissions = res.rows.map((r, idx) => {
-                    const n = {};
-                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                    const cid = String(n['CID'] || n['PID'] || `C00${idx + 1}`).trim();
-                    const addr = String(n['ADDRESS'] || '').trim();
-                    return {
-                        uid: `${cid}_${idx}_${addr}`,
-                        cid,
-                        propertyType: String(n['PROPERTY TYPE'] || 'ROOM').trim(),
-                        propertyDetails: String(n['PROPERTY DETAILS'] || n['CUSTOMER NAME'] || '').trim(),
-                        price: parseFloat(String(n['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0,
-                        address: addr,
-                        utilities: String(n['UTILITIES'] || '').trim(),
-                        parking: String(n['PARKING SPACE'] || '').trim(),
-                        contactName: String(n['CONTACT NAME'] || '').trim(),
-                        phone: String(n['PHONE'] || '').trim(),
-                        email: String(n['EMAIL'] || '').trim(),
-                        submittedAt: String(n['SUBMITTED AT'] || '').trim()
-                    };
-                });
-                saveLocalState();
-                renderAllViews();
-                if (notify) showToast(`Synced ${pendingSubmissions.length} pending owner submissions.`, 'success');
+            try {
+                const res = await fetchSheetRowsFromGoogle(SHEET_TABS.PendingListings);
+                if (res && res.ok && Array.isArray(res.rows)) {
+                    pendingSubmissions = res.rows.map((r, idx) => ({
+                        uid: `${r['CID'] || 'C001'}_${idx}_${Date.now()}`,
+                        cid: String(r['CID'] || r['PID'] || 'C001').trim(),
+                        propertyType: String(r['PROPERTY TYPE'] || 'ROOM').trim(),
+                        propertyDetails: String(r['PROPERTY DETAILS'] || r['CUSTOMER NAME'] || '').trim(),
+                        price: parseFloat(String(r['PRICE'] || '0').replace(/[^0-9.]/g, '')) || 0,
+                        address: String(r['ADDRESS'] || '').trim(),
+                        utilities: String(r['UTILITIES'] || '').trim(),
+                        parking: String(r['PARKING SPACE'] || '').trim(),
+                        contactName: String(r['CONTACT NAME'] || '').trim(),
+                        phone: String(r['PHONE'] || '').trim(),
+                        email: String(r['EMAIL'] || '').trim(),
+                        photoUrl: '',
+                        submittedAt: String(r['SUBMITTED AT'] || '').trim()
+                    }));
+                    saveLocalState();
+                    renderAllViews();
+                    if (notify) showToast(`Synced ${pendingSubmissions.length} pending owner rows.`, 'success');
+                }
+            } finally {
+                if (btnEl) btnEl.disabled = false;
             }
         }
 
         async function pullBookingsFromGoogle(notify = false, btnEl = null) {
             if (btnEl) btnEl.disabled = true;
-            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.Bookings });
-            if (btnEl) btnEl.disabled = false;
+            try {
+                const res = await fetchSheetRowsFromGoogle(SHEET_TABS.Bookings);
+                if (res && res.ok && Array.isArray(res.rows)) {
+                    queries = res.rows.map(r => {
+                        const rawStatus = String(r['STATUS'] || 'PENDING').trim().toUpperCase();
+                        const status = rawStatus === 'ACCEPTED' ? 'Accepted' : rawStatus === 'REJECTED' ? 'Rejected' : 'Pending';
+                        return {
+                            id: String(r['BOOKING ID'] || '').trim(),
+                            customerId: String(r['CUSTOMER ID'] || '').trim(),
+                            customerName: String(r['CUSTOMER NAME'] || '').trim(),
+                            phone: String(r['PHONE'] || '').trim(),
+                            email: String(r['EMAIL'] || '').trim(),
+                            category: String(r['LISTING TYPE'] || 'Rentals').trim(),
+                            listingId: String(r['PROPERTY ID'] || r['LISTING ID'] || '').trim(),
+                            listingTitle: String(r['LISTING NAME'] || '').trim(),
+                            preferredDate: String(r['PREFERRED DATE'] || '').trim(),
+                            message: String(r['NOTES'] || '').trim(),
+                            city: inferCityFromAddress(r['LISTING NAME'] || ''),
+                            status,
+                            createdAt: String(r['CREATED AT'] || '').trim()
+                        };
+                    });
+                    saveLocalState();
+                    renderAllViews();
+                    if (notify) showToast(`Synced ${queries.length} bookings.`, 'success');
+                }
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+
+        async function pullCustomersFromGoogle() {
+            const res = await fetchSheetRowsFromGoogle(SHEET_TABS.Customers);
             if (res && res.ok && Array.isArray(res.rows)) {
-                queries = res.rows.map((r, idx) => {
-                    const n = {};
-                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                    const rawStatus = String(n['STATUS'] || 'PENDING').trim().toUpperCase();
-                    const status = rawStatus === 'ACCEPTED' ? 'Accepted' : rawStatus === 'REJECTED' ? 'Rejected' : 'Pending';
-                    return {
-                        id: String(n['BOOKING ID'] || `BK-${1000 + idx}`).trim(),
-                        customerId: String(n['CUSTOMER ID'] || '').trim(),
-                        customerName: String(n['CUSTOMER NAME'] || '').trim(),
-                        phone: String(n['PHONE'] || '').trim(),
-                        email: String(n['EMAIL'] || '').trim(),
-                        category: String(n['LISTING TYPE'] || 'Rentals').trim(),
-                        listingId: String(n['PROPERTY ID'] || n['LISTING ID'] || '').trim().toUpperCase(),
-                        listingTitle: String(n['LISTING NAME'] || '').trim(),
-                        preferredDate: String(n['PREFERRED DATE'] || '').trim(),
-                        message: String(n['NOTES'] || '').trim(),
-                        city: inferCityFromAddress(n['LISTING NAME'] || ''),
-                        status,
-                        createdAt: String(n['CREATED AT'] || '').trim()
-                    };
-                });
+                customers = res.rows.map(r => ({
+                    customerId: String(r['CUSTOMER ID'] || '').trim(),
+                    name: String(r['FULL NAME'] || '').trim(),
+                    phone: String(r['PHONE'] || '').trim(),
+                    email: String(r['EMAIL'] || '').trim(),
+                    password: String(r['PASSWORD'] || '').trim(),
+                    city: String(r['CITY'] || 'Dharan').trim(),
+                    registeredAt: String(r['REGISTERED AT'] || '').trim()
+                }));
                 saveLocalState();
-                renderAllViews();
-                if (notify) showToast(`Synced ${queries.length} bookings from BOOKINGS sheet.`, 'success');
             }
         }
 
         async function pullStaffAccountsFromGoogle() {
-            const res = await fetchSheetViaJsonpOrFetch({ sheet: SHEET_TABS.Staff });
-            if (res && res.ok && Array.isArray(res.rows) && res.rows.length > 0) {
-                const parsed = res.rows.map(r => {
-                    const n = {};
-                    Object.keys(r || {}).forEach(k => { n[k.trim().toUpperCase()] = r[k]; });
-                    return {
-                        code: String(n['EMP CODE'] || '').trim(),
-                        role: String(n['ROLE'] || 'Employee').trim(),
-                        name: String(n['FULL NAME'] || '').trim(),
-                        email: String(n['EMAIL'] || '').trim(),
-                        phone: String(n['PHONE'] || '').trim(),
-                        hub: String(n['ASSIGNED CITY'] || 'All').trim(),
-                        password: String(n['PASSWORD'] || '').trim(),
-                        status: String(n['STATUS'] || 'Active').trim()
-                    };
-                }).filter(e => e.email && e.password);
-                if (parsed.length > 0) {
-                    employees = parsed;
-                    saveLocalState();
-                    renderHomeEmployeesSection();
-                }
+            const res = await fetchSheetRowsFromGoogle(SHEET_TABS.Staff);
+            if (res && res.ok && Array.isArray(res.rows)) {
+                employees = res.rows.map(r => ({
+                    code: String(r['EMP CODE'] || '').trim(),
+                    role: String(r['ROLE'] || 'Employee').trim(),
+                    name: String(r['FULL NAME'] || '').trim(),
+                    email: String(r['EMAIL'] || '').trim(),
+                    phone: String(r['PHONE'] || '').trim(),
+                    hub: String(r['ASSIGNED CITY'] || 'All').trim(),
+                    password: String(r['PASSWORD'] || '').trim(),
+                    status: String(r['STATUS'] || 'Active').trim()
+                }));
+                saveLocalState();
+                renderHomeEmployeesSection();
             }
         }
 
         async function fetchOfficialQrFromDrive(forceRefresh = false) {
-            const qrImg = document.getElementById('homelink-official-qr-img');
             const cached = localStorage.getItem(OFFICIAL_QR_STORAGE_KEY);
+            const qrImg = document.getElementById('homelink-official-qr-img');
             if (cached && !forceRefresh) {
                 window.__driveOfficialQrUrl = cached;
                 if (qrImg && !qrImg.src) qrImg.src = cached;
+                return cached;
             }
-            const res = await fetchSheetViaJsonpOrFetch({
-                sheet: SHEET_TABS.Rentals,
+            const res = await fetchSheetRowsFromGoogle(SHEET_TABS.Rentals, {
                 includeDrive: '1',
                 forceRefresh: forceRefresh ? '1' : '0'
             });
             if (res && res.officialQrUrl) {
                 window.__driveOfficialQrUrl = res.officialQrUrl;
-                try { localStorage.setItem(OFFICIAL_QR_STORAGE_KEY, res.officialQrUrl); } catch (e) {}
+                localStorage.setItem(OFFICIAL_QR_STORAGE_KEY, res.officialQrUrl);
                 if (qrImg) {
                     qrImg.classList.remove('hidden');
                     qrImg.src = res.officialQrUrl;
                 }
-                document.getElementById('homelink-official-qr-placeholder')?.classList.add('hidden');
+                return res.officialQrUrl;
+            }
+            return '';
+        }
+
+        async function pullAllSheetsFromGoogle(notify = false, btnEl = null) {
+            if (btnEl) btnEl.disabled = true;
+            try {
+                await pullSingleCategoryFromGoogle('Rentals');
+                await Promise.all([
+                    pullSingleCategoryFromGoogle('Jobs'),
+                    pullSingleCategoryFromGoogle('Services'),
+                    pullPendingListingsFromGoogle(false),
+                    pullBookingsFromGoogle(false),
+                    pullCustomersFromGoogle(),
+                    pullStaffAccountsFromGoogle()
+                ]);
+                if (notify) showToast('All Google Sheets synced successfully!', 'success');
+            } finally {
+                if (btnEl) btnEl.disabled = false;
             }
         }
 
         function pullFromOwnerGoogleSheet(btnEl = null) {
-            pullAllSheetsFromGoogle(true, btnEl);
-        }
-
-        // ==========================================
-        // AUTHENTICATION (CUSTOMER, GOOGLE, STAFF & OWNER)
-        // ==========================================
-        function switchLoginRoleTab(tab) {
-            const isCust = tab === 'customer';
-            document.getElementById('login-box-customer')?.classList.toggle('hidden', !isCust);
-            document.getElementById('login-box-staff')?.classList.toggle('hidden', isCust);
-            const custTab = document.getElementById('login-tab-customer');
-            const staffTab = document.getElementById('login-tab-staff');
-            if (custTab) {
-                custTab.classList.toggle('bg-white', isCust);
-                custTab.classList.toggle('text-brand-600', isCust);
-                custTab.classList.toggle('shadow-sm', isCust);
-            }
-            if (staffTab) {
-                staffTab.classList.toggle('bg-white', !isCust);
-                staffTab.classList.toggle('text-brand-600', !isCust);
-                staffTab.classList.toggle('shadow-sm', !isCust);
-            }
-        }
-
-        function switchCustomerAuthMode(mode) {
-            const isSignup = mode === 'signup';
-            document.getElementById('cust-signup-form')?.classList.toggle('hidden', !isSignup);
-            document.getElementById('cust-signin-form')?.classList.toggle('hidden', isSignup);
-            const upBtn = document.getElementById('cust-mode-signup-btn');
-            const inBtn = document.getElementById('cust-mode-signin-btn');
-            if (upBtn) {
-                upBtn.classList.toggle('bg-white', isSignup);
-                upBtn.classList.toggle('text-brand-600', isSignup);
-                upBtn.classList.toggle('shadow-xs', isSignup);
-            }
-            if (inBtn) {
-                inBtn.classList.toggle('bg-white', !isSignup);
-                inBtn.classList.toggle('text-brand-600', !isSignup);
-                inBtn.classList.toggle('shadow-xs', !isSignup);
-            }
-        }
-
-        function getNextLocalCustomerId() {
-            let maxNum = 0;
-            customers.forEach(c => {
-                const n = parseInt(String(c.customerId || '').replace(/[^0-9]/g, ''), 10);
-                if (!isNaN(n) && n > maxNum) maxNum = n;
-            });
-            return 'C' + String(maxNum + 1).padStart(3, '0');
-        }
-
-        function normalizePhoneDigits(rawPhone) {
-            const digits = String(rawPhone || '').replace(/[^0-9]/g, '');
-            if (digits.startsWith('977') && digits.length >= 13) return digits.slice(3);
-            return digits;
-        }
-
-        function handleCustomerDirectAuthSubmit(event, mode) {
-            event.preventDefault();
-            if (mode === 'signup') {
-                const name = document.getElementById('cust-inp-name').value.trim();
-                const phone = normalizePhoneDigits(document.getElementById('cust-inp-phone').value.trim());
-                const email = document.getElementById('cust-inp-email').value.trim();
-                const city = document.getElementById('cust-inp-city').value || 'Dharan';
-                const password = document.getElementById('cust-inp-password').value.trim();
-                if (!/^9[78][0-9]{8}$/.test(phone)) {
-                    showToast('Please enter a valid 10-digit mobile number starting with 97 or 98.', 'error');
-                    return;
-                }
-                if (password.length < 4) {
-                    showToast('Password must be at least 4 characters long.', 'error');
-                    return;
-                }
-                const existing = customers.find(c =>
-                    normalizePhoneDigits(c.phone) === phone ||
-                    (email && c.email && c.email.toLowerCase() === email.toLowerCase())
-                );
-                const customerId = existing?.customerId || getNextLocalCustomerId();
-                const custObj = {
-                    customerId,
-                    name,
-                    phone,
-                    email,
-                    password,
-                    city,
-                    authProvider: 'Direct',
-                    registeredAt: getNepalTimestampString()
-                };
-                if (!existing) {
-                    customers.push(custObj);
-                } else {
-                    Object.assign(existing, custObj);
-                }
-                activeUser = { role: 'customer', customerId, name, phone, email, city };
-                saveLocalState();
-                updateAuthUI();
-
-                postRowsToGoogleSheet(SHEET_TABS.Customers, [{
-                    'CUSTOMER ID': customerId,
-                    'FULL NAME': name,
-                    'PHONE': phone,
-                    'EMAIL': email,
-                    'PASSWORD': password,
-                    'CITY': city,
-                    'AUTH_PROVIDER': 'Direct',
-                    'REGISTERED AT': custObj.registeredAt
-                }]);
-
-                showToast(`Welcome, ${name}! Your customer account (${customerId}) is saved in CUSTOMERS.`, 'success');
-                navigateTo('page-home');
-                renderAllViews();
-                return;
-            }
-
-            const ident = document.getElementById('cust-signin-identifier').value.trim();
-            const password = document.getElementById('cust-signin-password').value.trim();
-            const identDigits = normalizePhoneDigits(ident);
-            const found = customers.find(c =>
-                (identDigits && normalizePhoneDigits(c.phone) === identDigits) ||
-                (c.email && c.email.toLowerCase() === ident.toLowerCase())
-            );
-            if (!found) {
-                showToast('No account found for that phone/email. Please create a New Account first.', 'warning');
-                switchCustomerAuthMode('signup');
-                return;
-            }
-            if (found.password && found.password !== password) {
-                showToast('Incorrect password. Please try again.', 'error');
-                return;
-            }
-            if (!found.password && password) {
-                found.password = password;
-                saveLocalState();
-            }
-            activeUser = {
-                role: 'customer',
-                customerId: found.customerId || getNextLocalCustomerId(),
-                name: found.name,
-                phone: found.phone,
-                email: found.email,
-                city: found.city || 'Dharan'
-            };
-            saveLocalState();
-            updateAuthUI();
-            showToast(`Welcome back, ${found.name}!`, 'success');
-            navigateTo('page-home');
-            renderAllViews();
-        }
-
-        function handleUnifiedStaffAndOwnerLogin(event) {
-            event.preventDefault();
-            const email = document.getElementById('staff-unified-email').value.trim().toLowerCase();
-            const pass = document.getElementById('staff-unified-password').value.trim();
-            const staff = employees.find(e => e.email.toLowerCase() === email && e.password === pass);
-            if (!staff) {
-                showToast('Invalid Company Gmail or Password. Check STAFF_ACCOUNTS.', 'error');
-                return;
-            }
-            const isOwner = String(staff.role || '').toLowerCase() === 'owner';
-            activeUser = {
-                role: isOwner ? 'admin' : 'employee',
-                code: staff.code,
-                name: staff.name,
-                email: staff.email,
-                hub: staff.hub || 'All'
-            };
-            saveLocalState();
-            updateAuthUI();
-            showToast(`Signed in as ${staff.name} (${staff.role})`, 'success');
-            openStaffPortal();
-        }
-
-        function quickRoleLogin(role, empCode = '021') {
-            if (role === 'guest') {
-                logoutUser();
-                return;
-            }
-            if (role === 'customer') {
-                activeUser = { role: 'customer', customerId: 'C001', name: 'Aarav Shrestha', phone: '9842011111', email: 'aarav@gmail.com', city: 'Dharan' };
-                saveLocalState();
-                updateAuthUI();
-                renderAllViews();
-                showToast('Switched to Customer Mode — all available listings unlocked!', 'success');
-                return;
-            }
-            if (role === 'employee') {
-                const emp = employees.find(e => e.code === empCode) || DEFAULT_EMPLOYEES[1];
-                activeUser = { role: 'employee', code: emp.code, name: emp.name, email: emp.email, hub: emp.hub };
-                saveLocalState();
-                updateAuthUI();
-                openStaffPortal();
-                showToast(`Logged in as Employee ${emp.name} (ID ${emp.code})`, 'success');
-                return;
-            }
-            if (role === 'admin') {
-                const owner = employees.find(e => String(e.role).toLowerCase() === 'owner') || DEFAULT_EMPLOYEES[0];
-                activeUser = { role: 'admin', code: owner.code, name: owner.name, email: owner.email, hub: 'All' };
-                saveLocalState();
-                updateAuthUI();
-                openStaffPortal();
-                showToast('Logged in as Owner (Full Sheet & Booking Control)', 'success');
-            }
-        }
-
-        function handleHeaderRoleSwitch(val) {
-            if (val === 'guest') logoutUser();
-            else if (val === 'customer') quickRoleLogin('customer');
-            else if (val === 'employee') quickRoleLogin('employee', '021');
-            else if (val === 'admin') quickRoleLogin('admin');
+            return pullAllSheetsFromGoogle(true, btnEl);
         }
 
         function logoutUser() {
@@ -3266,64 +2500,7 @@
             updateAuthUI();
             navigateTo('page-home');
             renderAllViews();
-            showToast('Signed out to Guest Mode.', 'info');
-        }
-
-        // ==========================================
-        // LISTING CARDS, SEARCH & DETAIL GALLERY / LIGHTBOX
-        // ==========================================
-        function createListingCardHtml(item, idx = 0) {
-            const isSaved = savedIds.includes(item.id);
-            const thumb = item.photoUrl ? getFastCardThumbnailUrl(item.photoUrl) : '';
-            const priorityAttrs = idx < 6 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-            const badgeColor = item.category === 'Rentals'
-                ? 'bg-indigo-600 text-white'
-                : item.category === 'Jobs'
-                ? 'bg-emerald-600 text-white'
-                : 'bg-amber-500 text-slate-950';
-
-            return `
-                <article onmouseenter="preloadFullListingPhotos('${escapeHtml(item.id)}')" ontouchstart="preloadFullListingPhotos('${escapeHtml(item.id)}')" class="card-hover bg-white rounded-3xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-xs">
-                    <div>
-                        <div onclick="openListingDetail('${escapeHtml(item.id)}')" class="relative h-48 bg-slate-900 cursor-pointer overflow-hidden group">
-                            ${thumb ? `
-                                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" ${priorityAttrs} decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=${encodeURIComponent(item.id)}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            ` : `
-                                <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 text-white p-4 text-center">
-                                    <i class="ph-fill ${item.category === 'Jobs' ? 'ph-briefcase text-emerald-400' : 'ph-wrench text-amber-400'} text-4xl mb-2"></i>
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">${escapeHtml(item.subtype)}</span>
-                                </div>
-                            `}
-                            <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                                <span class="px-2.5 py-1 rounded-lg ${badgeColor} text-[11px] font-extrabold uppercase shadow-sm">${escapeHtml(item.subtype)}</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[11px] font-mono font-bold">${escapeHtml(item.id)}</span>
-                            </div>
-                            <button type="button" onclick="event.stopPropagation(); toggleSavedListing('${escapeHtml(item.id)}')" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition" title="Save">
-                                <i class="${isSaved ? 'ph-fill ph-bookmark-simple text-brand-600' : 'ph ph-bookmark-simple'} text-lg"></i>
-                            </button>
-                        </div>
-
-                        <div onclick="openListingDetail('${escapeHtml(item.id)}')" class="p-5 cursor-pointer">
-                            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-500 mb-1">
-                                <i class="ph-fill ph-map-pin text-brand-600"></i>
-                                <span class="truncate">${escapeHtml(item.neighborhood)}</span>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-slate-900 line-clamp-1">${escapeHtml(item.title)}</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2">${escapeHtml(item.description)}</p>
-                        </div>
-                    </div>
-
-                    <div class="px-5 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="text-lg font-extrabold text-slate-900">Rs. ${Number(item.price || 0).toLocaleString()}</span>
-                            <span class="text-xs font-semibold text-slate-500">${escapeHtml(item.priceUnit || '')}</span>
-                        </div>
-                        <button type="button" onclick="openListingDetail('${escapeHtml(item.id)}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-extrabold transition">
-                            View Details →
-                        </button>
-                    </div>
-                </article>
-            `;
+            showToast('Signed out.', 'info');
         }
 
         function setHomeLatestTab(tab) {
@@ -3346,25 +2523,30 @@
             if (!isAuthenticatedUser()) {
                 grid.innerHTML = renderLockedBannerHtml(
                     'Sign In to Unlock Verified Rentals & Local Jobs',
-                    'Create a free customer account or switch to Customer role in the top menu to browse available listings.'
+                    'Create a free customer account or sign in to browse available listings.'
                 );
                 return;
             }
             const available = listings.filter(item => {
                 if (!isPubliclyAvailableListing(item)) return false;
-                if (currentCityFilter !== 'All' && item.city !== currentCityFilter) return false;
+                if (item.category !== 'Rentals' && item.category !== 'Jobs') return false;
                 if (currentHomeLatestTab !== 'All' && item.category !== currentHomeLatestTab) return false;
-                return item.category === 'Rentals' || item.category === 'Jobs';
+                if (currentCityFilter !== 'All' && item.city !== currentCityFilter) return false;
+                return true;
             }).slice(0, 6);
 
             grid.innerHTML = available.length
                 ? available.map((item, i) => createListingCardHtml(item, i)).join('')
-                : `<div class="col-span-full text-center py-10 text-slate-500 font-semibold">No available listings in this filter right now.</div>`;
+                : `<div class="col-span-full bg-white rounded-3xl border border-slate-200 p-10 text-center text-slate-500 font-semibold">No listings available in this view right now.</div>`;
         }
 
         function renderHomeEmployeesSection() {
             const grid = document.getElementById('home-employees-grid');
             if (!grid) return;
+            if (!employees.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500 font-semibold">Team directory syncing from STAFF_ACCOUNTS...</div>`;
+                return;
+            }
             grid.innerHTML = employees.map(emp => `
                 <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
                     <div>
